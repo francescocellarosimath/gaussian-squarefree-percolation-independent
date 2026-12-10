@@ -1,6 +1,6 @@
-# Upload this independent proof to GitHub
+# Upload the Lean verification to GitHub
 
-Recommended repository name:
+Repository name:
 
 ```text
 gaussian-squarefree-percolation-independent
@@ -8,58 +8,47 @@ gaussian-squarefree-percolation-independent
 
 Suggested description:
 
-> Independent Lean formalization of Gaussian squarefree percolation, with AXLE verification and automated Lean checks.
+> Independent Lean verification of Gaussian squarefree percolation, with AXLE records and automated Lean checks.
 
-## 1. Create a new repository
+## Preserve the layout
 
-On GitHub, choose **New repository** under your account. Use the name above and
-choose **Public** if you want the proof and checks to be publicly accessible.
-Create it empty: leave the initial README, .gitignore, and license options
-unselected because this package already provides those files.
+Unzip the package and open the extracted repository folder. Upload its
+**contents**, not the ZIP or enclosing folder. The repository root must contain
+`lean-toolchain`, `lakefile.toml`, `FreshGaussian.lean`, and the `FreshGaussian`
+folder directly. Include the `scripts` and `verification` folders.
 
-## 2. Unzip the downloaded package
+On macOS, **Command–Shift–Period** shows hidden files. Include `.github`,
+`.gitignore`, and `.gitattributes`. The automatic workflow is stored at
+`.github/workflows/lean.yml`.
 
-Open the extracted `gaussian-squarefree-percolation-independent` folder.
-Upload its **contents**, not the ZIP and not the enclosing folder.
-The repository root must contain `lean-toolchain`, `lakefile.toml`,
-`FreshGaussian.lean`, and the `FreshGaussian` folder directly.
+## First upload
 
-On macOS, press **Command–Shift–Period** in Finder to show hidden files.
-Include `.github`, `.gitignore`, and `.gitattributes` when uploading. The
-workflow in `.github` is what makes the automatic Lean check appear.
+If creating a new repository, use **Public** to make the proof accessible.
+Leave the initial README, .gitignore, and license options off because the
+package supplies those files. SHA-1 matches the existing repository format.
 
-## 3. Upload and commit the files
+Choose **uploading an existing file**, or **Add file → Upload files** in an
+existing repository. Drag in the extracted folder's contents, preserving
+subfolders, then commit them to the default branch. Keep each browser upload
+within GitHub's 100-file batch limit.
 
-On the empty repository page, choose **uploading an existing file**.
-For an existing file list, use **Add file → Upload files**.
-Drag in all contents of the extracted folder, preserving the subfolders.
-The package is kept below GitHub's 100-file limit for one browser upload;
-the full local logs remain available inside their archive.
+For an update, commit the changed files and remove files that are no longer
+part of the package. Uploading a replacement folder does not automatically
+delete obsolete repository files.
 
-Use this commit message:
+## Check the workflow
 
-```text
-Add independent Lean proof and AXLE verification
-```
+Open **Actions → Lean verification**. The workflow checks source/AXLE record
+correspondence, compiles the proof, audits its axioms, and replays the Lean
+kernel. A successful run is shown by a green check.
 
-Commit the files to the repository's default branch.
-
-## 4. Check the automatic workflow
-
-At the repository root, verify that `.github/workflows/lean.yml` exists.
-Open **Actions**. The workflow is called **Lean verification**. Its run should
-start after the files are committed. A green check means its build, axiom
-audit, kernel replay, and source/record correspondence checks passed.
-The initial upload package itself is not a completed GitHub Actions run.
-
-If **Lean verification** is absent, the hidden workflow folder was probably
-omitted. Choose **Add file → Create new file**, enter this complete path:
+If the workflow is missing, choose **Add file → Create new file** and enter:
 
 ```text
 .github/workflows/lean.yml
 ```
 
-Paste the workflow below, then commit it. This also starts a run.
+Paste this workflow and commit it:
 
 ```yaml
 name: Lean verification
@@ -103,16 +92,9 @@ jobs:
           leanchecker-args: '--verbose FreshGaussian'
 ```
 
-## 5. Link the two implementations
+The README links to the earlier implementation of the same theorem. The two
+repositories keep their own source, pinned environment, and verification
+records.
 
-The new README already links to the earlier repository. You can add this line
-to the earlier repository's README to link back:
-
-```markdown
-An [independent formalization of the same theorem](https://github.com/francescocellarosimath/gaussian-squarefree-percolation-independent) is also available, with its own Lean build and AXLE verification record.
-```
-
-Both repositories then remain separately reproducible and citeable.
-
-GitHub's official upload instructions:
+GitHub's upload instructions:
 https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository

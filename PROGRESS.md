@@ -1,61 +1,40 @@
-# Complete independent formalization
+# Proof organization
 
-**The qualitative percolation theorem is proved.**
+The main result is `FreshGaussian.exists_infinite_component` in
+[Main.lean](FreshGaussian/Main.lean). Its connected-component and unbounded
+finite-reachability formulations are proved in the same file.
 
-The closed, unconditional result is `FreshGaussian.exists_infinite_component`
-in `FreshGaussian/Main.lean`. Its standard Mathlib connected-component and
-unbounded finite-reachability formulations are proved there as well.
+## Module map
 
-## Correspondence with the paper
-
-| Part | Modules | Checked result |
+| Part | Modules | Main output |
 | --- | --- | --- |
-| Gaussian arithmetic | Arithmetic, Representatives, ReciprocalBudget | Standard squarefreeness, canonical associates, prime-square witness/cutoff, lattice separation, exact finite reciprocal budget ≤3/4 |
-| Finite counting | PrimeCounts, SquareLatticeCount | Actual finite prime/divisor populations, crude linear counts, harmonic bound, and square-lattice count with exact leading coefficient 1 |
-| Lattice geometry | LatticeRegionsCells, LatticeRegions, LatticeRegionsMultiples, LatticeRegionsStrips | Gaussian fundamental cells, exact volume/count relation, uniform rotated-rectangle discrepancy for every Gaussian divisor |
-| Angular sieve | SieveAlgebra, SieveWeights, GaussianSieve, GaussianSieveDenominator, GaussianSieveUpper, GaussianSieveScale, GaussianSieveRectangles, AngularRegions | Actual Selberg weights bounded by 1, logarithmic denominator, unconditional rectangle/strip prime counts and the paper's wrapped circular angular estimate |
-| Prime bands and head cover | PrimeCountSieve, SquareLatticeCount, ParameterChoice | Unconditional P(X) ≪ X/logX, actual small-prime cover ratio, one sufficiently large dyadic block scale |
-| Integer-grid interpolation | IntegerGrids, FiniteEnergy, TreeSubset, Curve, GlobalEnergy | Full two-grid capture and actual interpolation energy for arbitrary finite shifted-grid families, with real-time deviation control |
-| Tube incidences | SquareDirections, TubeQuotientShells, TubeIncidence, TubeLocalPrimes, TubeActiveCells, TubeBands, TubeEnergy, TubeSummation, TubeClosure | Actual ordered tube witnesses, gap assignment/packing, local angular counts, finite band sums, global energy and unconditional uniform linear repeat-incidence bound |
-| Finite boundaries | BoundaryCharge, BoundaryCycles, BlockGeometry, BlockBoundary, BlockWalkBounds, BlockCoordinates, BlockCurve, BlockTubeGeometry, BlockCertificate | Actual bad-block boundary, balanced canceled edges, nonzero-crossing closed trail, geometric tube/radius bounds, and the block-to-squarefree-graph lift |
-| Final proof | FiniteCover, MainAssembly, Main, Graph, Specification | Actual finite covering contradiction and unconditional infinite component at 1; equivalent finite-path statement |
+| Gaussian arithmetic | Arithmetic, Representatives, ReciprocalBudget | Standard squarefreeness, canonical associates, prime-square witnesses, lattice separation, and a finite reciprocal budget of at most $3/4$ |
+| Finite counting | PrimeCounts, SquareLatticeCount | Prime and divisor populations, harmonic estimates, and square-lattice counts |
+| Lattice geometry | LatticeRegionsCells, LatticeRegions, LatticeRegionsMultiples, LatticeRegionsStrips | Fundamental cells, exact area/count relations, and rotated-rectangle discrepancy |
+| Angular sieve | SieveAlgebra, SieveWeights, GaussianSieve, GaussianSieveDenominator, GaussianSieveUpper, GaussianSieveScale, GaussianSieveRectangles, AngularRegions | Finite Selberg weights, a logarithmic denominator, and uniform angular prime counts |
+| Choice of scale | PrimeCountSieve, ParameterChoice | Prime-count bounds, a small-prime cover estimate, and one sufficiently large dyadic block size |
+| Integer-grid interpolation | IntegerGrids, FiniteEnergy, TreeSubset, Curve, GlobalEnergy | Two-grid capture and interpolation energy for finite shifted-grid families |
+| Tube incidences | SquareDirections, TubeQuotientShells, TubeIncidence, TubeLocalPrimes, TubeActiveCells, TubeBands, TubeEnergy, TubeSummation, TubeClosure | Ordered witnesses, gap packing, local prime bounds, and a uniform linear repeat-incidence estimate |
+| Finite boundaries | BoundaryCharge, BoundaryCycles, BlockGeometry, BlockBoundary, BlockWalkBounds, BlockCoordinates, BlockCurve, BlockTubeGeometry, BlockCertificate | A closed boundary trail, signed crossing charge, geometric bounds, and the lift from blocks to the squarefree graph |
+| Completion | FiniteCover, MainAssembly, Main, Graph, Specification | The finite covering contradiction and the infinite component containing $1$ |
 
-The root has three direct entry imports, `Main`, `AngularRegions`, and
-`Specification`, whose transitive closure includes all 47 local proof modules.
-The polished-source verification record gives the checked source hashes and
-audit count in `verification/FINAL_VERIFICATION.json`. Detailed local execution
-records are preserved in `verification/full_execution_records.zip`.
+The root imports `Main`, `AngularRegions`, and `Specification`; their transitive
+closure includes all 47 proof modules.
 
-## Faithful changes of presentation
+## Main argument
 
-- Angular annuli are enclosed by thin rotated rectangles, whose discrepancy has an exact area main term. The resulting actual circular angular bound has absolute constants C0=16384 and T0=65536. These are intermediate constants, not a numerical percolation bound.
-- The sieve denominator is bounded using square-times-squarefree factorization and the already-proved reciprocal budget. This yields G(R) ≥ log(R)/7 and avoids repeated infinite geometric-factor bookkeeping.
-- A finite recursive deviation envelope gives interpolation energy ≤3N on the auxiliary tree, hence the paper's 4N bound. A proved embedding handles arbitrary finite families and negative grid endpoints.
-- The tube's quadratic angular restriction is converted to two rectangles by a unit square-root rotation. This avoids argument-unwrapping bookkeeping in that step.
-- The band bound and sector bound are kept as separate interfaces. The low bands use only the band bound, avoiding the previously discussed loss of information in a displayed minimum with an external error term.
-- A coarser absolute flatness budget 280N suffices. No optimized numerical D is sought.
-- The small cover uses an inclusive norm cutoff q≤Q. The possible overlap with q≥Q in the large-prime family is harmless in the finite union bound.
+Partition the Gaussian lattice into square blocks of side $H$. A block is good
+when it contains a squarefree site. If the root good-block component were
+finite, its boundary would provide $b$ bad blocks containing $bH^2$
+nonsquarefree sites beside a closed trail of length $L\le4Hb$.
 
-## Polishing revision
+Small prime squares cover at most $(3/4+o(1))bH^2$ sites. The tube-incidence
+estimate controls the contribution of the remaining prime squares by $O(L)$.
+A sufficiently large fixed $H$ makes these two covers too small to contain
+all $bH^2$ sites. Thus the good-block component is infinite. Its squarefree
+sites lie in one distance-$3H$ component containing $1$.
 
-This revision preserves the three closed theorem statements in `Main.lean` and
-the stated paper results. It removes unreferenced generic helper chains in
-`FiniteEnergy` and `FiniteCover`, a redundant error interface in `TubeClosure`,
-and unused local facts and binders. The retained interpolation proof uses the
-recursive deviation envelope. The final scale still comes from the actual
-`smallPrimeBudget` through `ParameterChoice`, and `Main` discharges
-`LargePrimeTubeBound` using `exists_tube_incidence_bound`.
-
-Tactic-aware unused-variable linting and warnings as errors are now enabled in
-the committed Lake configuration. [POLISHING.md](POLISHING.md) records the exact
-cleanup inventory and source-line comparison.
-
-## Remaining mathematical obligations
-
-None for the stated qualitative theorem. No numerical value of D or unit-step
-percolation claim is made. Verification applies to the finite-D existence
-statement exactly as defined and reviewed. The full strict rebuild of the
-polished source passed with no warning lines. Its transitive axiom audit
-passed for 1,601 project declarations using only the three standard axioms.
-The final-statement check, whole-project kernel replay, and both exported-proof
-checks passed. Fresh source hashes and execution records are in `verification/`.
+Every estimate needed in this argument is proved in the local modules. The
+formal result is qualitative and does not supply a numerical value of $D$.
+The exact checked source and execution outcomes are identified in the
+[verification directory](verification/README.md).
