@@ -1,27 +1,25 @@
-# Reproduce the proof checks
+# Reproduce the verification
 
-From the repository root, with the pinned Lean toolchain installed:
+From the repository root with the pinned Lean toolchain installed:
 
 ```sh
 lake exe cache get
 lake --wfail build FreshGaussian
 bash scripts/audit.sh
-lake env leanchecker --verbose FreshGaussian.Main
 lake env leanchecker --verbose FreshGaussian
 python3 scripts/check_verification.py
 ```
 
-To regenerate the exact AXLE candidate and formal statement:
+Regenerate the standalone AXLE candidate and formal statement:
 
 ```sh
 python3 verification/axle/generator.py --source . --destination /tmp/gaussian-axle-regenerated
 ```
 
-The resulting `candidate.lean` and `statement.lean` must match the files in
-`verification/axle/` byte for byte. The generator's default directory assumes
-its original standalone layout, so specify `--source .` in this repository.
+These files should match the corresponding `candidate.lean` and `statement.lean`
+in `verification/axle/` byte for byte.
 
-To request a new AXLE run using the exact retained payload:
+To repeat the external check using the retained exact payload:
 
 ```sh
 curl --fail --show-error \
@@ -30,20 +28,9 @@ curl --fail --show-error \
   https://axle.axiommath.ai/api/v1/verify_proof
 ```
 
-That payload contains the recorded source. If the proof changes, regenerate
-and replace the payload before asking AXLE to check the new source.
+The response must have `okay: true`, empty `failed_declarations`, and no
+compiler or verification errors. The recorded run also had no warnings.
+A request contains a fixed source snapshot; update it if the proof changes.
 
-Optional additional exported-proof rechecks:
-
-```sh
-lake env leanexport FreshGaussian.Main -- \
-  FreshGaussian.exists_infinite_component \
-  FreshGaussian.exists_infinite_connected_component \
-  FreshGaussian.exists_unbounded_reachable > main.export
-lake env lean4lean --import main.export
-lake env leanchecker-paranoid --from-export main.export
-```
-
-These commands use the official tools supplied with the pinned distribution.
-The export is approximately 355 MB. Detailed observed logs, tool/source hashes,
-commands, and exit statuses are preserved in `full_execution_records.zip`.
+The `statement.lean` placeholders specify the target statements for the
+service; they are not part of the proof candidate or the built Lean library.
