@@ -1,17 +1,17 @@
 {
   "algorithm": "sha256",
   "files": {
-    "GaussianSquarefree_Polished.zip": "e38239a80008c69212c6d44be15d9c0974f23b2c1187b64bc2c0e7948afa14a3",
-    "README.md": "bde4f5a4aa3d63617042554565cdb36971ff10dcbfd64fbe8b45054664b191c2",
+    "README.md": "a53df68ebf21945e7917407a5bea3fc0542ff9008a4bc927f3bd5aa2bd32e6b3",
     "available_environments.json": "3af09ae9d4a8af2a4ca0f3bb08729d6b1ebad3272a79bd40df5a8e008f932db3",
-    "candidate.lean": "b750703249652502d68e218d14642e6a082d80aff74c4f8b72717a9442b88fb9",
-    "generator.py": "cbb2157a080c43b2349e5059916f2a98c0151019a6f2be1f4c20575e06618540",
-    "merge_manifest.json": "dffd05962d7a4bd1b66e8e79d76cfb82eaf85862e5c22df7a282dc5418ffffb9",
-    "processed_candidate.lean": "09f11735bab6173005569512d8d03817bd27736cbc56243eaadd4bd58b576f11",
-    "request.json": "015cc7143d2325f995de8cf386291e25b6edf2769bc9b73efe945842ebcc9276",
-    "response.json": "bfdcb949117ad6cf0c664e373a48bc8c7615676c16ebaa970c34c9af1e532200",
+    "candidate.lean": "ca2acb8e4e5767261f0294a8dbd4dfd86fa9f9535346dd7f084b2377e91279ae",
+    "generator.py": "e7febccb39f4b06862c28c037e5921714536da2218cf1697f31ae8059837d15e",
+    "merge_manifest.json": "33888accccd1032264a97b056f2a88a8afa750e2b55c9a924556a518c2ccdfd7",
+    "processed_candidate.lean": "fbb60ee5823da3acf7affb6bf970e9e8b6dfe4b1fb99fc359d2dbf6d29acd2fb",
+    "request.json": "26d52e483dfb42cacc74b10345cd44fb7a4d4d12d07598609877c2692467d5f0",
+    "response.json": "b543a2ecdb6a70f8dc44a341ffb666f01423ef3c7f32940684307438597b208f",
+    "source_configuration.json": "0f551d079d315766f371ea20d6ca66464c514c645ffdab7054e0f995b87b1c52",
     "statement.lean": "caf5a3e89d2b4f0e96224a707d8ad22bebd3493e0bf53ad48edad58e1751d4d4",
-    "submission_status.json": "95978ae2ea2f6e60c5ed42c21efe8f1f24c164a499d1f2d06dd27996c8f15176",
-    "verification_summary.json": "1f9b6cabbd846993759b5d0cf7fd372600e549e2aaf1f0ac22b685d419d78438"
+    "submission_status.json": "f00b011a42c00cccce23121efedd95184faad2d2fdebe0e84e5533d8db474ebc",
+    "verification_summary.json": "62b9107ab3c985a5c4b898c7f6eee9a2c2ae12ba88459e2977b1c0d8cb793691"
   }
 }

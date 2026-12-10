@@ -1,0 +1,9 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "files": {
+    "lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
+    "lakefile.toml": "407729b3e8eddc94d6848102be9966fc9c8a083b9126d1b419f811fdf69262b4",
+    "lake-manifest.json": "84522def666283de045af1829369245925c017d36abc268b40663ff57c91420b"
+  }
+}

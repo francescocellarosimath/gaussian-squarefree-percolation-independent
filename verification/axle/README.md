@@ -1,95 +1,59 @@
-# Gaussian squarefree percolation — AXLE verification record
+# AXLE verification record
 
-**Result: PASSED.** AXLE's `verify_proof` accepted the independently formalized
-qualitative percolation theorem on 10 December 2026, using **Lean 4.37.0-rc1**.
+**Result: PASSED.** AXLE's `verify_proof` accepted the complete standalone
+formalization on 10 December 2026 using Lean 4.37.0-rc1.
 
-The mathematical statement is that some natural D ≥ 1 gives an infinite
-component containing 1 in the graph of nonzero squarefree Gaussian integers,
-where distinct vertices are joined when their Euclidean distance is at most D.
+The verified theorem states that some natural D ≥ 1 gives an infinite
+component containing 1 in the Euclidean distance graph on nonzero squarefree
+Gaussian integers. Definitions of the graph and vertices are included in the
+separate formal statement supplied to the checker.
 
-| Check | Observed result |
-| --- | --- |
-| AXLE `okay` | `true` |
-| Failed declarations | None |
-| Lean compiler errors / warnings | 0 / 0 |
-| AXLE verification errors / warnings | 0 / 0 |
-| Permitted unfinished lemmas | None |
-| Additional statement axioms allowed | No |
-| Native bit-vector axioms allowed | No |
-| Cached verification response | No |
-
-Three main declarations were checked against independently stated graph
-definitions and their exact theorem statements:
+The three main results are:
 
 - `FreshGaussian.exists_infinite_component`
 - `FreshGaussian.exists_infinite_connected_component`
 - `FreshGaussian.exists_unbounded_reachable`
 
-The candidate contains **all 47 proof modules**, plus the root module, combined
-into one file. Each original module body is enclosed in a section to preserve
-its local scope. Imports are replaced by AXLE's cached `import Mathlib`.
-The merge manifest records every original file hash and its corresponding
-lines in the submitted file. The mathematical proof bodies were retained;
-trailing whitespace was removed. AXLE returned the same code with one extra
-final newline.
+| Observed check | Result |
+| --- | --- |
+| `okay` | `true` |
+| Failed declarations | None |
+| Lean errors / warnings | 0 / 0 |
+| Verification errors / warnings | 0 / 0 |
+| Permitted unfinished lemmas | None |
+| Additional axioms allowed | No |
+| Cached service result | No |
 
-## Compiler and formatting
+The only allowed axioms are Lean's standard `propext`, `Classical.choice`,
+and `Quot.sound`.
 
-The original modular package passed an ordinary warnings-as-errors Lake build
-with the official `leanprover/lean4:v4.37.0-rc1` toolchain. It also passed the
-standard-axiom audit and the kernel/export replay checks described in its own
-verification directory. This toolchain is an official release candidate.
+## Exact source and response
 
-The AXLE candidate explicitly enables `warningAsError` and the stronger
-tactic-aware unused-variable linter. Its compilation produced no warnings.
-Basic source formatting is consistent: UTF-8, LF line endings, no tabs, and
-final newlines. The modular source has one harmless trailing-space line and
-14 lines longer than 100 characters. This is not a claim that every optional
-Mathlib contribution-style, header, documentation, or naming check has run.
-Those stylistic conventions are separate from compiler acceptance.
+- Request ID: `1bad9f2a-8213-457e-8891-bd379e3845b1`
+- Completed, UTC: `2026-12-10T13:45:05.747852+00:00`
+- Candidate SHA-256: `ca2acb8e4e5767261f0294a8dbd4dfd86fa9f9535346dd7f084b2377e91279ae`
+- Formal-statement SHA-256: `caf5a3e89d2b4f0e96224a707d8ad22bebd3493e0bf53ad48edad58e1751d4d4`
+- Raw-response SHA-256: `b543a2ecdb6a70f8dc44a341ffb666f01423ef3c7f32940684307438597b208f`
 
-## Exact verification record
+[request.json](request.json) is the exact payload and
+[response.json](response.json) is the unmodified server response.
+[candidate.lean](candidate.lean) contains the complete submitted proof.
+The checker returned the same code with one extra final newline, retained as
+`processed_candidate.lean`.
 
-- AXLE request ID: `0b6dae25-ade7-4b57-862f-5a26f9a03aa1`
-- Environment: `lean-4.37.0-rc1`
-- Completed, UTC: `2026-12-10T12:26:30.905514+00:00`
-- Submitted candidate SHA-256: `b750703249652502d68e218d14642e6a082d80aff74c4f8b72717a9442b88fb9`
-- Formal statement SHA-256: `caf5a3e89d2b4f0e96224a707d8ad22bebd3493e0bf53ad48edad58e1751d4d4`
-- Raw AXLE response SHA-256: `bfdcb949117ad6cf0c664e373a48bc8c7615676c16ebaa970c34c9af1e532200`
-- Original modular archive SHA-256: `e38239a80008c69212c6d44be15d9c0974f23b2c1187b64bc2c0e7948afa14a3`
+The candidate contains all 47 proof modules plus the root module. The
+[merge manifest](merge_manifest.json) records every modular source hash and
+its corresponding lines. Each source body is preserved except for imports,
+file-local section wrappers, and trailing whitespace.
 
-The accompanying ZIP contains the complete raw response, exact request,
-submitted and processed Lean files, merge manifest and generator, summary,
-and the original modular project ZIP. `statement.lean` deliberately uses
-`sorry` only to identify the three verification targets, as required by the
-AXLE interface. **The proof candidate contains no such placeholders.**
+`statement.lean` deliberately uses placeholders only to specify the three
+verification targets. **The proof candidate contains no placeholders.**
+No unfinished helper or additional axiom was permitted.
 
-The remote Mathlib commit is not exposed by AXLE's environment listing; the
-response retains the service's executor image and artifact hashes. The
-original modular package retains its exact Mathlib commit and dependency
-lockfile. Use that modular package for the standard local or GitHub build.
+The pinned toolchain and dependency-file hashes are in
+[source_configuration.json](source_configuration.json). The remote Mathlib
+commit is not exposed by the service; its executor hashes remain in the raw
+response. Reproduction commands are in [../REPRODUCE.md](../REPRODUCE.md).
 
-This report was prepared by Codex from the retained AXLE API response. The
-request identifier and raw server response are the verification record.
-
-## Reproduction
-
-Regenerate the standalone files from the extracted modular project:
-
-```sh
-python3 generator.py --source /path/to/extracted/GaussianSquarefree_Polished --destination ./regenerated
-```
-
-This command was tested; it reproduces the exact submitted candidate and
-formal statement byte for byte. Submit `request.json` as JSON to:
-
-```sh
-curl --fail --show-error \
-  -H "Content-Type: application/json" \
-  --data-binary @request.json \
-  https://axle.axiommath.ai/api/v1/verify_proof
-```
-
-The returned response must have `okay: true`, empty `failed_declarations`,
-and no errors in either message group. The exact observed run also had no
-warnings. The source archive itself contains portable local build commands.
+This human-readable report summarizes the retained service response; the raw
+record is the evidence of the observed verification.

@@ -2,16 +2,15 @@
   "verification_service": "AXLE / Axiom Lean Engine",
   "verification_tool": "verify_proof",
   "okay": true,
-  "request_id": "0b6dae25-ade7-4b57-862f-5a26f9a03aa1",
+  "request_id": "1bad9f2a-8213-457e-8891-bd379e3845b1",
   "environment": "lean-4.37.0-rc1",
-  "completed_at_utc": "2026-12-10T12:26:30.905514+00:00",
+  "completed_at_utc": "2026-12-10T13:45:05.747852+00:00",
   "cached_response": false,
   "main_theorems": [
     "FreshGaussian.exists_infinite_component",
     "FreshGaussian.exists_infinite_connected_component",
     "FreshGaussian.exists_unbounded_reachable"
   ],
-  "formal_statement_additional_elementary_theorem": "FreshGaussian.isSquarefreeSite_one",
   "failed_declarations": [],
   "compiler_errors": [],
   "compiler_warnings": [],
@@ -22,11 +21,11 @@
   "allow_bv_decide": false,
   "proof_source_modules": 47,
   "source_files_including_root": 48,
-  "original_archive_sha256": "e38239a80008c69212c6d44be15d9c0974f23b2c1187b64bc2c0e7948afa14a3",
-  "candidate_sha256": "b750703249652502d68e218d14642e6a082d80aff74c4f8b72717a9442b88fb9",
-  "processed_candidate_sha256": "09f11735bab6173005569512d8d03817bd27736cbc56243eaadd4bd58b576f11",
+  "candidate_sha256": "ca2acb8e4e5767261f0294a8dbd4dfd86fa9f9535346dd7f084b2377e91279ae",
+  "processed_candidate_sha256": "fbb60ee5823da3acf7affb6bf970e9e8b6dfe4b1fb99fc359d2dbf6d29acd2fb",
   "statement_sha256": "caf5a3e89d2b4f0e96224a707d8ad22bebd3493e0bf53ad48edad58e1751d4d4",
-  "response_sha256": "bfdcb949117ad6cf0c664e373a48bc8c7615676c16ebaa970c34c9af1e532200",
+  "response_sha256": "b543a2ecdb6a70f8dc44a341ffb666f01423ef3c7f32940684307438597b208f",
+  "source_configuration_sha256": "0f551d079d315766f371ea20d6ca66464c514c645ffdab7054e0f995b87b1c52",
   "candidate_strict_options": {
     "warningAsError": true,
     "linter.unusedVariables.analyzeTactics": true,
@@ -36,15 +35,5 @@
     "maxRecDepth": 2000,
     "maxHeartbeats": 2000000
   },
-  "mathlib_contribution_style_audit": false,
-  "source_transformations": [
-    "Topologically concatenate all 47 proof modules and root",
-    "Replace all module imports by cached import Mathlib",
-    "Wrap each original file body in a named section to restore file-local scope",
-    "Trim trailing whitespace on each source line; otherwise retain bodies verbatim"
-  ],
-  "processed_content_difference": "AXLE added one final newline; all other text is identical.",
-  "modular_mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
-  "remote_mathlib_revision": "Not exposed by the AXLE environment response; executor metadata retained in response.json.",
-  "human_report_author": "Codex; report summarizes the retained AXLE API response"
+  "remote_mathlib_revision": "Not exposed by AXLE; executor metadata is retained in response.json."
 }

@@ -163,7 +163,7 @@ end FreshGaussian
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--source", default="../GaussianSquarefree_Polished")
-    parser.add_argument("--destination", default=".")
+    parser.add_argument("--source", default=".")
+    parser.add_argument("--destination", default="verification/axle")
     args = parser.parse_args()
     generate(args.source, args.destination)

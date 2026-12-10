@@ -17,7 +17,7 @@ All Gaussian integers, primes, and squarefreeness predicates are the standard Ma
 
 namespace FreshGaussian
 
-/-- The sites in the paper: nonzero squarefree Gaussian integers. -/
+/-- Nonzero squarefree Gaussian integers are the graph's sites. -/
 def IsSquarefreeSite (z : GaussianInt) : Prop := z ≠ 0 ∧ Squarefree z
 
 /-- The integer-valued Gaussian norm, regarded as a natural number. -/
@@ -44,7 +44,7 @@ theorem one_le_q {z : GaussianInt} (hz : z ≠ 0) : 1 ≤ q z := by
 @[simp] theorem q_cast (z : GaussianInt) : (q z : ℝ) = Complex.normSq (z : ℂ) := by
   rw [q, GaussianInt.natCast_natAbs_norm, GaussianInt.intCast_real_norm]
 
-/-- Multiplicativity of the paper's squared Euclidean norm. -/
+/-- Multiplicativity of the squared Euclidean norm. -/
 theorem gaussian_norm_mul (z w : GaussianInt) :
     (z * w).norm = z.norm * w.norm := Zsqrtd.norm_mul z w
 
@@ -79,7 +79,7 @@ theorem two_le_q_of_prime {p : GaussianInt} (hp : Prime p) : 2 ≤ q p := by
 /-- The imaginary Gaussian unit. -/
 def gaussianI : GaussianInt := ⟨0, 1⟩
 
-/-- Gaussian units are exactly the four units listed in the paper. -/
+/-- Gaussian units are precisely `1`, `-1`, `i`, and `-i`. -/
 theorem isUnit_iff_four (z : GaussianInt) :
     IsUnit z ↔ z = 1 ∨ z = -1 ∨ z = gaussianI ∨ z = -gaussianI := by
   constructor
@@ -103,7 +103,7 @@ theorem squarefree_iff_prime_sq_not_dvd {z : GaussianInt} (hz : z ≠ 0) :
   simpa only [← UniqueFactorizationMonoid.irreducible_iff_prime, pow_two] using
     (squarefree_iff_no_irreducibles hz)
 
-/-- Equivalence of the standard predicate with the definition in the paper. -/
+/-- The standard squarefree-site predicate is equivalent to prime-square nondivisibility. -/
 theorem isSquarefreeSite_iff (z : GaussianInt) :
     IsSquarefreeSite z ↔ z ≠ 0 ∧ ∀ p : GaussianInt, Prime p → ¬ p ^ 2 ∣ z := by
   constructor
@@ -153,7 +153,7 @@ theorem q_le_complex_dist_of_sq_dvd {p z w : GaussianInt}
   simpa only [map_sub] using
     q_le_complex_norm_of_sq_dvd (sub_ne_zero.mpr hzw) (dvd_sub hz hw)
 
-/-- A prime-square witness with precisely the cutoff used in the paper. -/
+/-- A prime-square divisor witness satisfying `q p ≤ ‖(z : ℂ)‖`. -/
 theorem exists_prime_sq_witness {z : GaussianInt} (hz : z ≠ 0) (hs : ¬ Squarefree z) :
     ∃ p w : GaussianInt, Prime p ∧ w ≠ 0 ∧ z = p ^ 2 * w ∧
       (q p : ℝ) ≤ ‖(z : ℂ)‖ := by
@@ -168,7 +168,7 @@ end AxleModule00
 section AxleModule01
 
 /-!
-The exact Euclidean distance graph in the paper, with the equivalence between its infinite-component
+The Euclidean distance graph, with the equivalence between its infinite-component
 and finite-path formulations. The target percolation proposition is defined, not asserted.
 -/
 
@@ -182,7 +182,7 @@ def root : Site := ⟨1, isSquarefreeSite_one⟩
 
 @[simp] theorem root_val : (root : GaussianInt) = 1 := rfl
 
-/-- The paper's graph: distinct sites at Euclidean distance at most the natural step bound. -/
+/-- The graph: distinct sites at Euclidean distance at most the natural step bound. -/
 def distanceGraph (D : ℕ) : SimpleGraph Site where
   Adj z w := z ≠ w ∧ ‖((z : GaussianInt) : ℂ) - ((w : GaussianInt) : ℂ)‖ ≤ (D : ℝ)
   symm := ⟨fun z w h => ⟨h.1.symm, by simpa only [norm_sub_rev] using h.2⟩⟩
@@ -323,7 +323,7 @@ section AxleModule02
 /-!
 # Finite crossing charges
 
-This module formalizes the additive crossing-count part of the paper's finite
+This module formalizes the additive crossing-count part of the finite
 boundary argument. It does not assume a Jordan curve theorem or a winding number.
 The extraction of a boundary cycle from a finite block component remains separate.
 -/
@@ -681,7 +681,7 @@ theorem exists_nonzero_charge_closedTrail (src dst : E → V) (hb : EdgeBalanced
   rwa [cycle_sum_eq p hs ha]
 
 
-/-- Application to the paper's positive-axis crossing count. -/
+/-- Application to the positive-axis crossing count. -/
 theorem balanced_lattice_crossing_trail (src dst : E → LatticeVertex)
     (hb : EdgeBalanced src dst)
     (hcharge : (∑ e, positiveAxisCharge (src e) (dst e)) ≠ 0) :
@@ -709,7 +709,7 @@ section AxleModule04
 /-!
 # Centered Gaussian blocks
 
-The actual half-open blocks of the paper, their partition and cardinality,
+Half-open blocks, their partition and cardinality,
 and the passage from block connectivity to the squarefree distance graph.
 -/
 
@@ -878,7 +878,7 @@ theorem blockSites_biUnion_card (H : ℕ) (hH : 0 < H) (F : Finset LatticeVertex
   · intro a _ b _ hab
     exact blockSites_disjoint H hH hab
 
-/-- For even side length this is exactly the symmetric half-open interval in the paper. -/
+/-- For even side length this is exactly the symmetric half-open interval. -/
 theorem blockLower_add_length (H : ℕ) (hH : Even H) (a : ℤ) :
     blockLower H a + H = (H : ℤ) * a + (H / 2 : ℕ) := by
   obtain ⟨k,hk⟩ := hH
@@ -976,7 +976,7 @@ theorem root_reachable_goodBlockRepresentative (H : ℕ) (hH : 4 ≤ H)
         (goodBlockRepresentative_mem H (0,0) (root_block_good H hH))⟩
   exact hroot.trans (ha.map (goodBlockGraphHom H hpos))
 
-/-- The paper's block lifting lemma, for the actual Gaussian squarefree graph. -/
+/-- Lift a good-block component to the actual Gaussian squarefree graph. -/
 theorem percolates_of_infinite_goodBlockComponent (H : ℕ) (hH : 4 ≤ H)
     (hinf : (goodBlockComponent H).Infinite) : Percolates (3*H) := by
   intro hfinite
@@ -995,7 +995,7 @@ theorem blockLower_cast_eq (H : ℕ) (hH : Even H) (a : ℤ) :
   simp only [blockLower, Int.cast_sub, Int.cast_mul, Int.cast_natCast]
   linarith
 
-/-- Coordinate bounds in the paper's centered real square. -/
+/-- Coordinate bounds in the centered real square. -/
 theorem mem_blockSites_centered_bounds (H : ℕ) (hH : Even H) (a : LatticeVertex)
     {z : GaussianInt} (hz : z ∈ blockSites H a) :
     (H : ℝ)*a.1 - H/2 ≤ (z.re : ℝ) ∧ (z.re : ℝ) < (H : ℝ)*a.1 + H/2 ∧
@@ -2119,7 +2119,7 @@ theorem boundaryTrail_side_norm_le {A : Finset LatticeVertex}
         (mul_le_mul_of_nonneg_left hv₂ hu.1)
     _ = (t.length * H : ℕ) / (2:ℝ) := by push_cast; ring
 
-/-- The sites on the right of a crossing boundary have the paper's radius estimate. -/
+/-- The sites on the right of a crossing boundary have the radius estimate. -/
 theorem boundaryTrailSites_norm_le (H : ℕ) (hH : 0 < H) (heven : Even H)
     {A : Finset LatticeVertex}
     (t : DirectedClosedTrail (boundaryBlockSrc A) (boundaryBlockDst A))
@@ -2337,7 +2337,7 @@ theorem selberg_diagonalization_of_transform (D : Finset ι) (R : Finset κ)
   intro r hr
   rw [htransform r hr]
 
-/-- The last normalization in the paper: the optimal diagonal value is `1/G`.
+/-- The optimal diagonal value of the normalized quadratic form is `1/G`.
 Only nonvanishing of `phi` and the normalizing sum is required. -/
 theorem selberg_normalized_diagonal (R : Finset κ) (phi mu : κ → ℝ)
     (hphi : ∀ r ∈ R, phi r ≠ 0) (hmu : ∀ r ∈ R, mu r ^ 2 = 1)
@@ -2817,8 +2817,8 @@ theorem support_mobius_sign_sq (r : Finset π) : ((-1 : ℝ) ^ r.card) ^ 2 = 1 :
   norm_num
 
 /-- Explicit Selberg weights attain the exact quadratic value `1/G`.
-This is the finite identity in the paper, in its squarefree prime-support
-model, with every combinatorial inversion proved above. -/
+The identity uses the squarefree prime-support model, with every
+combinatorial inversion proved above. -/
 theorem support_optimal_quadratic_value (N : π → ℝ) (D : Finset (Finset π))
     (hclosed : ∀ u ∈ D, ∀ d, d ⊆ u → d ∈ D)
     (hnorm : ∀ d ∈ D, supportNorm N d ≠ 0)
@@ -2906,7 +2906,7 @@ section AxleModule13
 
 /-!
 Canonical representatives of nonzero Gaussian associate classes. The coordinate convention
-`0 < re` and `0 ≤ im` is the half-open angular interval `[0, π / 2)` used in the paper.
+`0 < re` and `0 ≤ im` selects the half-open angular interval `[0, π / 2)`.
 -/
 
 namespace FreshGaussian
@@ -3182,7 +3182,7 @@ theorem sum_canonicalNatTail_le (N : ℕ) :
     natPairReciprocal (1, 1) = (1 / 4 : ℝ) := by
   norm_num [natPairReciprocal]
 
-/-- The paper's finite three-quarters budget in natural coordinates. -/
+/-- The finite three-quarters budget in natural coordinates. -/
 theorem finite_natPair_reciprocal_budget (F : Finset (ℕ × ℕ))
     (hpos : ∀ p ∈ F, 0 < p.1)
     (hnonunit : (1, 0) ∉ F) :
@@ -3253,7 +3253,7 @@ theorem canonicalNatCoordinates_injective {z w : GaussianInt}
   · have hy' : (z.im.toNat : ℤ) = (w.im.toNat : ℤ) := by exact_mod_cast hy
     simpa [Int.toNat_of_nonneg hz.2, Int.toNat_of_nonneg hw.2] using hy'
 
-/-- Lemma 1 of the paper for any finite set of canonical nonunit Gaussian
+/-- The finite three-quarters reciprocal-square budget for canonical nonunit Gaussian
 integers. It is stronger than its specialization to prime representatives. -/
 theorem finite_canonical_nonunit_reciprocal_budget (F : Finset GaussianInt)
     (hcanonical : ∀ z ∈ F, Canonical z)
@@ -3395,7 +3395,7 @@ theorem coordinates_le_sqrt {z : GaussianInt} {R : ℕ} (hz : q z ≤ R) :
     nlinarith [sq_nonneg z.re]
   exact ⟨Nat.le_sqrt'.mpr (hx.trans hz), Nat.le_sqrt'.mpr (hy.trans hz)⟩
 
-/-- The containing integer square gives the paper's crude constant nine. -/
+/-- The containing integer square gives the crude constant nine. -/
 theorem card_gaussianQBall_le (R : ℕ) (hR : 1 ≤ R) :
     (gaussianQBall R).card ≤ 9 * R := by
   classical
@@ -3559,7 +3559,7 @@ theorem finite_canonical_reciprocal_le (F : Finset GaussianInt) (R : ℕ)
       (sum_canonicalNatInitialShells_invNorm_le R)
 
 /-- A fixed-constant logarithmic reciprocal bound, sufficient for the qualitative
-completion. The paper's sharper `2 + log R` uses the square-root shell cutoff. -/
+completion. The sharper `2 + log R` bound uses the square-root shell cutoff. -/
 theorem finite_canonical_reciprocal_log_le (F : Finset GaussianInt) (R : ℕ)
     (hcanonical : ∀ z ∈ F, Canonical z) (hbound : ∀ z ∈ F, q z ≤ R) :
     (∑ z ∈ F, 1 / (q z : ℝ)) ≤ 2 * (1 + Real.log (R : ℝ)) := by
@@ -3656,7 +3656,7 @@ theorem harmonic_le_sum_canonicalQBall_reciprocal (M R : ℕ) (hMR : 2 * M ^ 2 �
   exact hlow.trans (Finset.sum_le_sum_of_subset_of_nonneg hsub
     (fun _ _ _ => by positivity))
 
-/-- Using the square-root cutoff retains the paper's precise logarithmic
+/-- Using the square-root cutoff gives the precise logarithmic
 coefficient. -/
 theorem finite_canonical_reciprocal_sqrt_le (F : Finset GaussianInt) (R : ℕ)
     (hcanonical : ∀ z ∈ F, Canonical z) (hbound : ∀ z ∈ F, q z ≤ R) :
@@ -3687,7 +3687,7 @@ theorem finite_canonical_reciprocal_sqrt_le (F : Finset GaussianInt) (R : ℕ)
     (fun p _ _ => natPairInvNorm_nonneg p)).trans
       (sum_canonicalNatInitialShells_invNorm_le (Nat.sqrt R))
 
-/-- The exact logarithmic first-power reciprocal bound from the paper. -/
+/-- The exact logarithmic first-power reciprocal bound. -/
 theorem finite_canonical_reciprocal_two_add_log_le (F : Finset GaussianInt) (R : ℕ)
     (hcanonical : ∀ z ∈ F, Canonical z) (hbound : ∀ z ∈ F, q z ≤ R) :
     (∑ z ∈ F, 1 / (q z : ℝ)) ≤ 2 + Real.log (R : ℝ) := by
@@ -5480,7 +5480,7 @@ theorem card_mul_in_square_le (S : Finset GaussianInt) (d a : ℂ) (hd : d ≠ 0
       ring
 
 /-- The actual square-divisibility population in any finite set of sites
-inside a translated half-open square satisfies the paper's uniform bound. -/
+inside a translated half-open square satisfies the uniform bound. -/
 theorem card_sq_dvd_in_rectangle_le (F : Finset GaussianInt) (p : GaussianInt)
     (hp : p ≠ 0) (a : ℂ) (H : ℝ) (hH : 0 ≤ H)
     (hF : ∀ z ∈ F, (z : ℂ) ∈ complexRectangle a (a + ⟨H, H⟩)) :
@@ -5885,7 +5885,7 @@ theorem card_finite_gaussian_primes_norm_le
   unfold gaussianPrimeCountConstant
   nlinarith
 
-/-- The paper's actual canonical prime counting function at real cutoffs. -/
+/-- The actual canonical prime counting function at real cutoffs. -/
 theorem card_canonicalPrimesLEReal_sieve_le (X : ℝ) (hX : 2 ≤ X) :
     ((canonicalPrimesLEReal X).card : ℝ) ≤ gaussianPrimeCountConstant * X / Real.log X := by
   apply card_finite_gaussian_primes_norm_le (canonicalPrimesLEReal X) X hX
@@ -5963,7 +5963,7 @@ section AxleModule28
 /-!
 # Finite covering and the final choice of scale
 
-These are the finite combinatorial and numerical steps of the supplied paper.
+These finite combinatorial and numerical steps complete the covering contradiction.
 The analytic estimate for the small-prime cover, the tube estimate, and the
 boundary certificate remain explicit hypotheses when they are used.
 -/
@@ -6010,7 +6010,7 @@ theorem card_biUnion_le_linear {ι α : Type*} [DecidableEq α]
     exact_mod_cast card_biUnion_le_card_add_sum_predCard F X
   linarith
 
-/-- The numerical obstruction in the last display of the paper. -/
+/-- The numerical obstruction underlying the final covering contradiction. -/
 theorem finite_cover_inequalities_impossible (b H A K L : ℝ)
     (hb : 0 < b) (hK : 0 ≤ K)
     (hcover : b * H ^ 2 ≤ b * A + K * L)
@@ -6045,7 +6045,7 @@ theorem finite_cover_impossible {ι α : Type*} [DecidableEq α]
     (by exact_mod_cast hb) hK _ hlength hscale
   linarith
 
-/-- A quantified form of the paper's small-cover ratio estimate. -/
+/-- A quantified small-prime cover ratio estimate. -/
 def HasSmallCoverRatio (A : ℕ → ℝ) : Prop :=
   ∀ δ : ℝ, 0 < δ → ∃ H₀ : ℕ, ∀ H : ℕ, H₀ ≤ H → 4 ≤ H →
     A H / (H : ℝ) ^ 2 ≤ (3 / 4 : ℝ) + δ
@@ -6105,7 +6105,7 @@ theorem dyadic_cutoff_identity (k : ℕ) :
     _ = 2 ^ (k * 2 + 4) := (pow_add 2 (k * 2) 4).symm
     _ = 2 ^ (2 * k + 4) := by rw [Nat.mul_comm k 2]
 
-/-- The particular error term displayed in the paper. -/
+/-- The error term in the small-prime cover ratio estimate. -/
 noncomputable def smallCoverError (C H : ℝ) : ℝ :=
   4 * (2 + Real.log (16 * H ^ 2)) / H + 64 * C / Real.log (16 * H ^ 2)
 
@@ -6286,11 +6286,11 @@ end AxleModule30
 section AxleModule31
 
 /-!
-# The paper's two integer dyadic grids
+# Two integer dyadic grids
 
 Only nonnegative levels occur.  A recursive integer offset avoids introducing
-rational endpoints; `three_mul_gridOffset` identifies it with the formula in
-the paper.  Grid labels `0` and `1` give the two grids used there.
+rational endpoints; `three_mul_gridOffset` identifies it with its explicit
+integer formula. Grid labels `0` and `1` distinguish the two grids.
 -/
 
 namespace FreshGaussian
@@ -6332,7 +6332,7 @@ theorem dyadicScale_pos (n : ℕ) : 0 < dyadicScale n := by
   | zero => rfl
   | succ n ih => simp [gridOffset, ih]
 
-/-- This identity proves both the explicit paper formula and its integrality. -/
+/-- This identity proves both the explicit offset formula and its integrality. -/
 theorem three_mul_gridOffset (n : ℕ) (j : ℤ) :
     3 * gridOffset n j = j * ((-2) ^ n - 1) := by
   induction n with
@@ -6531,8 +6531,8 @@ theorem grid_capture_of_no_endpoint {n : ℕ} {j : ℤ} {x y : ℝ} (hxy : x ≤
   exact ⟨m, by simpa only [gridEndpoint, Int.cast_add, Int.cast_mul, Int.cast_one] using hm⟩
 
 /--
-The deterministic two-grid rule of the paper.  The lower scale bound alone
-suffices for capture; the additional upper bound in the paper selects its scale.
+A deterministic two-grid capture rule. The lower scale bound alone
+suffices for capture; an upper scale bound is used separately to select the level.
 -/
 theorem two_grid_capture {n : ℕ} {x y d : ℝ} (hd : 2 ≤ d)
     (hlen : y - x = d) (hscale : 8 * d ≤ (dyadicScale n : ℝ)) :
@@ -6570,7 +6570,7 @@ theorem two_grid_capture_set {n : ℕ} {x y d : ℝ} (hd : 2 ≤ d)
   exact ⟨lt_of_lt_of_le hl ht.1, lt_of_le_of_lt ht.2 hr⟩
 
 
-/-- A nonnegative dyadic level with the scale prescribed by the paper always exists. -/
+/-- A nonnegative dyadic level with the required lower and upper scale bounds exists. -/
 theorem exists_capture_scale {d : ℝ} (hd : 2 ≤ d) :
     ∃ n : ℕ, 8 * d ≤ (dyadicScale n : ℝ) ∧ (dyadicScale n : ℝ) < 16 * d := by
   have hcast (n : ℕ) : (dyadicScale n : ℝ) = (2 : ℝ) ^ n := by
@@ -6605,8 +6605,7 @@ section AxleModule32
 /-!
 # Finite midpoint and interpolation energy
 
-This file independently formalizes the finite algebra in the finite interpolation
-energy section of `gaussian_squarefree_qualitative.tex`.  The dyadic tree below
+This file proves finite midpoint and interpolation-energy bounds. The dyadic tree below
 uses integer vertices directly and terminates at unit intervals. A recursive
 deviation envelope gives a finite interpolation-energy bound from the midpoint
 energy budget.
@@ -6798,7 +6797,7 @@ theorem dyadic_leaf_energy_le_support (v : ℕ → ℂ) (N : ℕ)
   rw [dyadic_leaf_energy_eq_sum]
   linarith
 
-/-- The paper's `N/4` midpoint budget for a finite integer dyadic subtree. -/
+/-- The `N/4` midpoint budget for a finite integer dyadic subtree. -/
 theorem dyadic_defect_energy_le_support_quarter (v : ℕ → ℂ) (N : ℕ)
     (hv : ∀ k < N, ‖v (k + 1) - v k‖ ≤ 1)
     (hstop : ∀ k, N ≤ k → v (k + 1) = v k) (n k : ℕ) :
@@ -7022,9 +7021,8 @@ theorem dyadic_envelope_energy_le_twelve (v : ℕ → ℂ) (n k : ℕ) :
   have hn : 0 ≤ dyadicDeviationEnvelope v n k ^ 2 / (2 : ℝ) ^ n := by positivity
   linarith
 
-/-- A complete finite-tree interpolation bound. The constant three here is a
-slightly stronger bound than the paper's four, obtained from the same midpoint
-energy by a recursive envelope estimate. -/
+/-- A complete finite-tree interpolation bound with constant three, obtained
+from the midpoint energy by a recursive envelope estimate. -/
 theorem dyadic_interpolation_envelope_energy_le_three_N (v : ℕ → ℂ) (N : ℕ)
     (hv : ∀ k < N, ‖v (k + 1) - v k‖ ≤ 1)
     (hstop : ∀ k, N ≤ k → v (k + 1) = v k) (n k : ℕ) :
@@ -7063,7 +7061,7 @@ theorem dyadic_max_interpolation_energy_le_three_N (v : ℕ → ℂ) (N : ℕ)
   (dyadic_max_energy_le_envelope v n k).trans
     (dyadic_interpolation_envelope_energy_le_three_N v N hv hstop n k)
 
-/-- In particular the finite descendant-tree version of the paper's `4N` bound. -/
+/-- The finite descendant-tree interpolation-energy bound with constant four. -/
 theorem dyadic_max_interpolation_energy_le_four_N (v : ℕ → ℂ) (N : ℕ)
     (hv : ∀ k < N, ‖v (k + 1) - v k‖ ≤ 1)
     (hstop : ∀ k, N ≤ k → v (k + 1) = v k) (n k : ℕ) :
@@ -7620,7 +7618,7 @@ theorem gridMaxDeviation_attained (w : ℤ → ℂ) (n : ℕ) (j m : ℤ) :
   · rw [gridMaxDeviation_eq_max, he]
     simp only [add_sub_cancel_left, Int.cast_natCast]
 
-/-- The paper's dimensionless flatness of a grid cell. -/
+/-- The dimensionless flatness of a grid cell. -/
 def gridBeta (w : ℤ → ℂ) (n : ℕ) (j m : ℤ) : ℝ :=
   gridMaxDeviation w n j m / (2 : ℝ) ^ n
 
@@ -7631,7 +7629,7 @@ theorem gridBeta_energy (w : ℤ → ℂ) (n : ℕ) (j m : ℤ) :
   field_simp
 
 /-- Actual maximum energy for every finite family in either shifted integer
-grid, with a slightly stronger constant than the paper's four. -/
+grid, with constant three. -/
 theorem finite_grid_family_max_energy_le_three_N (w : ℤ → ℂ) (N : ℕ)
     (hv : ∀ i : ℤ, 0 ≤ i → i < N → ‖w (i + 1) - w i‖ ≤ 1)
     (hz : ∀ i : ℤ, i < 0 ∨ (N : ℤ) ≤ i → w (i + 1) = w i)
@@ -7654,7 +7652,7 @@ theorem finite_grid_family_max_energy_le_three_N (w : ℤ → ℂ) (N : ℕ)
       exact ⟨(hbound p hp).2.1, (hbound p hp).2.2⟩
     _ ≤ 3 * (N : ℝ) := translated_dyadic_max_le_three_N w N hv hz a T
 
-/-- The paper's finite interpolation-energy lemma for the actual stopped
+/-- The finite interpolation-energy lemma for the actual stopped
 unit-mesh curve and every finite family of actual shifted-grid cells. -/
 theorem UnitMeshCurve.finite_interpolation_energy {N : ℕ} (f : UnitMeshCurve N)
     (F : Finset (ℕ × ℤ)) (j : ℤ) :
@@ -7691,7 +7689,7 @@ namespace FreshGaussian
 open scoped BigOperators
 noncomputable section
 
-/-- A labelled cell of one of the paper's two integer grids. -/
+/-- A labelled cell of one of the two integer grids. -/
 structure TubeCell where
   level : ℕ
   label : Fin 2
@@ -7837,7 +7835,7 @@ theorem OrderedTubeWitnesses.gap_le_duration {N : ℕ} {f : UnitMeshCurve N} {W 
   dsimp [OrderedTubeWitnesses.gapLength]
   linarith
 
-/-- Each sufficiently long consecutive gap has the paper's actual strict dyadic capture. -/
+/-- Each sufficiently long consecutive gap has the actual strict dyadic capture. -/
 theorem OrderedTubeWitnesses.gap_capture {N : ℕ} {f : UnitMeshCurve N} {W : ℝ}
     {p : GaussianInt} {X : Finset GaussianInt} (o : OrderedTubeWitnesses f W p X)
     (i : Fin (X.card - 1)) (hd : 2 ≤ o.gapLength i) :
@@ -7918,7 +7916,7 @@ theorem CapturedTubeGap.four_q_le_length {N : ℕ} {f : UnitMeshCurve N} {W : �
 abbrev TubeGapIndex (F : Finset GaussianInt) (X : GaussianInt → Finset GaussianInt) :=
   Σ p : {p // p ∈ F}, Fin ((X p).card - 1)
 
-/-- Its cardinality is exactly the repeated-incidence quantity in Proposition 8. -/
+/-- Its cardinality is exactly the number of repeated lattice incidences. -/
 theorem card_tubeGapIndex (F : Finset GaussianInt) (X : GaussianInt → Finset GaussianInt) :
     Fintype.card (TubeGapIndex F X) = ∑ p ∈ F, ((X p).card - 1) := by
   classical
@@ -8287,7 +8285,7 @@ theorem card_integer_cells_overlap_le
 def tubeCellsLevelLabel (C : Finset TubeCell) (n : ℕ) (j : Fin 2) : Finset TubeCell :=
   C.filter (fun c => c.level = n ∧ c.label = j)
 
-/-- The paper's active-cell count, uniformly in both integer offsets. -/
+/-- The active-cell count, uniformly in both integer offsets. -/
 theorem tubeCell_card_level_label_le
     (C : Finset TubeCell) (N : ℝ) (n : ℕ) (j : Fin 2) (hN : 0 ≤ N)
     (hsupport : ∀ c ∈ C, c.left < N ∧ 0 < c.right) :
@@ -8500,7 +8498,7 @@ theorem finite_dyadic_min_le_four_sqrt (S : Finset ℕ) (ell e : ℝ)
         rw [haexpr]
         nlinarith
 
-/-- The high-band sieve error has the paper's `2^(-n/8)` decay. -/
+/-- The high-band sieve error decays like `2^(-n/8)`. -/
 theorem finite_high_band_error_le (S : Finset ℕ) (n : ℕ)
     (hhigh : ∀ s ∈ S, 9 * n ≤ 10 * s) :
     ∑ s ∈ S, ((2 : ℝ) ^ n) ^ 2 * ((2 : ℝ) ^ s) ^ (-(5 / 4 : ℝ)) ≤
@@ -9464,7 +9462,7 @@ theorem cell_prime_quotient {N : ℕ} {f : UnitMeshCurve N} {W : ℝ}
     rw [he, ← mul_assoc] at htrans
     exact htrans
 
-/-- The paper's combined interpolation and tube-width error on a labelled cell. -/
+/-- The combined interpolation and tube-width error on a labelled cell. -/
 def TubeCell.flatness {N : ℕ} (c : TubeCell) (f : UnitMeshCurve N) (W : ℝ) : ℝ :=
   gridBeta f.integerSamples c.level c.label c.index + W / c.length
 
@@ -9669,7 +9667,7 @@ noncomputable section
 def TubeCell.beta {N : ℕ} (c : TubeCell) (f : UnitMeshCurve N) : ℝ :=
   gridBeta f.integerSamples c.level c.label c.index
 
-/-- Both actual labelled integer grids share the paper's finite `8N` budget. -/
+/-- Both actual labelled integer grids share the finite `8N` budget. -/
 theorem tubeCell_beta_energy_le_eight_N {N : ℕ} (f : UnitMeshCurve N)
     (C : Finset TubeCell) :
     ∑ c ∈ C, c.length * c.beta f ^ 2 ≤ 8 * (N : ℝ) := by
@@ -9904,7 +9902,7 @@ theorem tubeLocalCountConstant_nonneg : 0 ≤ tubeLocalCountConstant := by
   unfold tubeLocalCountConstant gaussianPrimeCountConstant
   positivity
 
-/-- Actual assigned gaps satisfy the paper's summed local estimate in every
+/-- Actual assigned gaps satisfy the summed local estimate in every
 active cell, with no angular-counting or interpolation hypothesis remaining. -/
 theorem cellGapCount_local_upper_bound {N : ℕ} {f : UnitMeshCurve N} {W : ℝ}
     {F : Finset GaussianInt} {X : GaussianInt → Finset GaussianInt}
@@ -9987,7 +9985,7 @@ theorem assigned_tube_incidence_le {N : ℕ} {f : UnitMeshCurve N} {W : ℝ}
   rw [hsum] at hbound
   exact hbound
 
-/-- Proposition 8: absolute constants control repeated incidences of every
+/-- Absolute constants control repeated incidences of every
 finite family of actual Gaussian prime-square tube sets. -/
 theorem exists_tube_incidence_bound :
     ∃ CT : ℝ, 0 < CT ∧ ∃ J0 : ℕ,
@@ -10144,7 +10142,7 @@ annulus; no geometric enclosure hypothesis remains. -/
     exact mem_stripRectanglePoints_of_norm_le _ _ _ z hn
       (abs_im_angleIsometry_le_of_arg_mem a δ _ (z : ℂ) hδ hn hz.2.2.1 hz.2.2.2)
 
-/-- The paper's angular upper sieve for an ordinary argument interval. It
+/-- The angular upper sieve for an ordinary argument interval. It
 counts actual Gaussian primes and is uniform in the angle and interval
 length. Canonical associate representatives are a special case. -/
 theorem gaussian_primes_arg_interval_upper_bound
@@ -10221,8 +10219,7 @@ theorem card_angularPrimes_le (T a δ : ℝ) (hT : 65536 ≤ T) (hδ : 0 ≤ δ)
     have hp' := (mem_angularPrimes T a δ hT0 hδ p).mp hp
     exact ⟨hp'.2.2.1, hp'.2.2.2.1⟩
 
-/-- Canonical Gaussian representatives have precisely the paper's
-half-open argument range. -/
+/-- Canonical Gaussian representatives have argument in `[0, π / 2)`. -/
 theorem Canonical.arg_mem {z : GaussianInt} (hz : Canonical z) :
     Complex.arg (z : ℂ) ∈ Set.Ico 0 (Real.pi / 2) := by
   have hre : 0 < (z : ℂ).re := by
@@ -10264,7 +10261,7 @@ noncomputable def circularAngularPrimes (T : ℝ) (A : CircularAngularInterval) 
     mem_angularPrimes T _ A.length hT A.length_nonneg, CircularAngularInterval.Contains]
   tauto
 
-/-- The paper's angular upper bound, with one absolute pair of constants
+/-- The angular upper bound, with one absolute pair of constants
 for all actual circular intervals and all sufficiently large real bands.
 No prime number theorem or classification of Gaussian primes is used. -/
 theorem card_circularAngularPrimes_le (T : ℝ) (hT : 65536 ≤ T)
@@ -10294,7 +10291,7 @@ section AxleModule46
 
 The distance-zero graph is edgeless and its root component is a singleton.
 These checks supplement the direct definition review; they do not assert the
-paper's existence theorem.
+existence theorem.
 -/
 
 namespace FreshGaussian
@@ -10332,7 +10329,7 @@ end AxleModule46
 section AxleModule47
 
 /-! The complete independent formalization. These three entry points
-transitively import all project modules: the main theorem, the paper's angular
+transitively import all project modules: the main theorem, the angular
 counting theorem, and graph specification checks. -/
 end AxleModule47
 -- END ORIGINAL MODULE FreshGaussian

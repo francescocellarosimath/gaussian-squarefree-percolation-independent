@@ -1,10 +1,10 @@
 {
-  "source_root": "/workspace/scratch/cbbe5fa70b5c/comparison/GaussianSquarefree_Polished",
+  "source_root": "/workspace/scratch/cbbe5fa70b5c/comparison/verification_only/gaussian-squarefree-percolation-independent",
   "source_module_count": 47,
   "source_file_count_including_root": 48,
-  "candidate_sha256": "b750703249652502d68e218d14642e6a082d80aff74c4f8b72717a9442b88fb9",
+  "candidate_sha256": "ca2acb8e4e5767261f0294a8dbd4dfd86fa9f9535346dd7f084b2377e91279ae",
   "statement_sha256": "caf5a3e89d2b4f0e96224a707d8ad22bebd3493e0bf53ad48edad58e1751d4d4",
-  "candidate_lines": 10339,
+  "candidate_lines": 10336,
   "transformation": [
     "Topologically concatenate all 47 proof modules and root",
     "Replace all module imports by cached import Mathlib",
@@ -18,8 +18,8 @@
     {
       "module": "FreshGaussian.Arithmetic",
       "file": "FreshGaussian/Arithmetic.lean",
-      "original_sha256": "dcc784eea2cffdd213aa91cbc0ec45cb184588f4641b674e2902243579a2b8f2",
-      "body_sha256": "3ee5828f7485b4fcf8a9f14b7abadf749f3c7c692f765613ccf664293fee9590",
+      "original_sha256": "922030015842c1f707bdddfc720b9ff94ac2d22f10556776327fe2b3f9289f29",
+      "body_sha256": "d01850589f609a36f5caedef06587f200fb78b34620760ecd9ca1f208a0b3863",
       "original_imports": [
         "Mathlib.NumberTheory.Zsqrtd.GaussianInt",
         "Mathlib.Algebra.Squarefree.Basic",
@@ -36,8 +36,8 @@
     {
       "module": "FreshGaussian.Graph",
       "file": "FreshGaussian/Graph.lean",
-      "original_sha256": "023646569911922c6040050262194d9beedfb96b5b3d606b00c4d523d947929b",
-      "body_sha256": "8aa782a1fff485e777bffca4ec80a02dba6e5707fc06efbe417554d6c16ad368",
+      "original_sha256": "b37a9a59fa8dd36bc4ea969323361b05db57571b8e2660121da7a42dcbf805b4",
+      "body_sha256": "592839d18b9609e8e18d2fd34c50103f878a41e418bc067828360a89b7bcf15d",
       "original_imports": [
         "FreshGaussian.Arithmetic",
         "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
@@ -53,8 +53,8 @@
     {
       "module": "FreshGaussian.BoundaryCharge",
       "file": "FreshGaussian/BoundaryCharge.lean",
-      "original_sha256": "4bab5290336fca6a80540f44662c25de1609e3117c395b23f23cbb89fd6f9b0c",
-      "body_sha256": "25bbfda3198a05d8937926109bef364b41b3473b8aad25a472ad8ed52ad777d1",
+      "original_sha256": "c0c5f8cb1c05f7f9205ac20d4caadd1f4ef3286af72d135e163e9a8b1f66879f",
+      "body_sha256": "8ec1bf07fc3e73eef2a64b943407e9456d751d31f4436a83bd366947379ed303",
       "original_imports": [
         "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
         "Mathlib.Tactic.Abel",
@@ -69,8 +69,8 @@
     {
       "module": "FreshGaussian.BoundaryCycles",
       "file": "FreshGaussian/BoundaryCycles.lean",
-      "original_sha256": "169e38963f3e6a003538440062c0671641f2afdfcf5279a49843b75c2049ab6a",
-      "body_sha256": "d993c2e1a0cfab20dac9d91f55b1ee37f1619d1dad5c679f8dd4651fe551437f",
+      "original_sha256": "38a5dcb7de5891f50dc591946bc1af62506a21a3e989e2d65e55e8c7b3dfe1fa",
+      "body_sha256": "b00fd92d80a368c6e00c819b403c35eca22e50779612f531c4f8b944aafd7e56",
       "original_imports": [
         "FreshGaussian.BoundaryCharge",
         "Mathlib.Data.Fintype.EquivFin",
@@ -86,8 +86,8 @@
     {
       "module": "FreshGaussian.BlockGeometry",
       "file": "FreshGaussian/BlockGeometry.lean",
-      "original_sha256": "4b003c8d628fd223bd639238d0796381d73836b2574ebe7c42b854920832e513",
-      "body_sha256": "8ddb2c36bdf23fa2d5ea2a02022b9f9b470f98121d0aa7145632a6d03494372c",
+      "original_sha256": "dea7ed59ce4ba55c9a95fc8ad48ddc0db9c1c4bcfdb624b6cbc7d15191a27cca",
+      "body_sha256": "85aa002389934c87ce4879fc761d9ab2f4391957e1a5f19d066018dc9ea3c9b0",
       "original_imports": [
         "FreshGaussian.Graph",
         "FreshGaussian.BoundaryCycles",
@@ -175,8 +175,8 @@
     {
       "module": "FreshGaussian.BlockTubeGeometry",
       "file": "FreshGaussian/BlockTubeGeometry.lean",
-      "original_sha256": "4879680b167a5b87cf22a2732f9471eaeda278b5ea9c023a450018f298dbaf19",
-      "body_sha256": "46f24970a101f1313cfdb3e6725963dcba192e03624deec97093e5f47c26ba87",
+      "original_sha256": "985ff492bb4626235d1442142b45923e3a06b1b780ebf8008afc662945bc2a43",
+      "body_sha256": "33849cf6f5c4950c50a3417c90d98524b13c9da92c6bfbac1ebc1512eea53787",
       "original_imports": [
         "FreshGaussian.BlockCoordinates",
         "FreshGaussian.BlockWalkBounds"
@@ -205,8 +205,8 @@
     {
       "module": "FreshGaussian.SieveAlgebra",
       "file": "FreshGaussian/SieveAlgebra.lean",
-      "original_sha256": "640bf8cd32921f0ac5b2c035804107cf8f3b3a836e6abb9a8d0941a6e1010c17",
-      "body_sha256": "a4f9cc85fa66ebaf3c78b191fbd59fdcc0e667852d408d06314fcec626c01d10",
+      "original_sha256": "74499df5635f073ef518c9ac14d85b1ce772733ada5532ef1ea0848f887dc6dc",
+      "body_sha256": "3bdd3de3f4817e33f9f334aa4e1883263d1a9fa16eabb4022ecb1d649f8ab03c",
       "original_imports": [
         "Mathlib.Basic.Real.Basic",
         "Mathlib.Algebra.BigOperators.Ring.Finset",
@@ -230,8 +230,8 @@
     {
       "module": "FreshGaussian.Representatives",
       "file": "FreshGaussian/Representatives.lean",
-      "original_sha256": "60fdb8f0acd4e8872edcd622a89efbaa7de34d13b0b2f23963985c3549f5657a",
-      "body_sha256": "3ee179cc2993d6dcacaf5385dcc50884fa6963ad17e18a8a074d85cf4311b3d2",
+      "original_sha256": "f24d1dc09af484b722cff25e34d7102dbfff36324250634bca1bc5ed40dc2e52",
+      "body_sha256": "4da2e799130ce7d307939dbb101486e8a84d8b90432c967df2d5fe40b9feb1b9",
       "original_imports": [
         "FreshGaussian.Arithmetic"
       ],
@@ -244,8 +244,8 @@
     {
       "module": "FreshGaussian.ReciprocalBudget",
       "file": "FreshGaussian/ReciprocalBudget.lean",
-      "original_sha256": "d6b7f6b0555c6586d00799bd7111e62fecdd32ca9ec2513695b3723935c8b167",
-      "body_sha256": "84815c505703fc4132eb216cdf72eeaade2fc0428e799cff92db023283418cb7",
+      "original_sha256": "9f6fcef5ab81e86ec8cfff4a56b9ac796772c9bafe6d1541e6531549b4aba1a7",
+      "body_sha256": "62574511842ab14209eec4e349c8e7990a0a923ad6e69b8b6d866e37e4e1c2b3",
       "original_imports": [
         "FreshGaussian.Representatives",
         "Mathlib.Algebra.BigOperators.Intervals"
@@ -259,8 +259,8 @@
     {
       "module": "FreshGaussian.PrimeCounts",
       "file": "FreshGaussian/PrimeCounts.lean",
-      "original_sha256": "c8b03bc1dafd70a2156a052d8ba6c7dafea959c9c7adf360cfb9c390e6f6ade9",
-      "body_sha256": "39bf311a1d72c5d6341cb502ddd629148e017ccaa1ab83b4e3037fbf539ae756",
+      "original_sha256": "626a89117cb0f1a9b9dc7cce7cb317b54f22aff330bd6945d22294aae7a7b4a6",
+      "body_sha256": "faf8276bcd32e4d2e9eaf34580818b0f18d6030b4c15921201c50193d3d98b9e",
       "original_imports": [
         "FreshGaussian.ReciprocalBudget",
         "FreshGaussian.Graph",
@@ -426,8 +426,8 @@
     {
       "module": "FreshGaussian.SquareLatticeCount",
       "file": "FreshGaussian/SquareLatticeCount.lean",
-      "original_sha256": "b44f8310833b9bc737d7ee6c8b3db64b5c54d0ef75c14f47bef144742331538f",
-      "body_sha256": "fa433d560d3cc6f06aa73c54a88ed97a0e6b142cf5b0fac8114cb69242664f11",
+      "original_sha256": "96ab2fb9e343b74289995c58edb7fa98b96b9ca1fc05bf65755d1be0b795ce65",
+      "body_sha256": "912a26aec533d8ce95b368bd906fa5836427400206a42e214660b884699b7213",
       "original_imports": [
         "FreshGaussian.PrimeCounts",
         "FreshGaussian.BlockGeometry",
@@ -443,8 +443,8 @@
     {
       "module": "FreshGaussian.PrimeCountSieve",
       "file": "FreshGaussian/PrimeCountSieve.lean",
-      "original_sha256": "bb6b904b3a90363a8ba4cf64e06ec62468bb12289b5a34f38f70e0f8d7c8e1e9",
-      "body_sha256": "452a258ed9e07a8cc956d84735bfba0ee614c9a971a62a5924ccc5729c4d6eea",
+      "original_sha256": "118ba0d8f24b93386fd00c8fa7fd30f1d75898b4b8188f6671be678cefaebbcf",
+      "body_sha256": "0d96cde2a98487e874e2013f61f1d6c67846d5f1c7b619b53797dd22bd5a95bc",
       "original_imports": [
         "FreshGaussian.GaussianSieveRectangles",
         "FreshGaussian.SquareLatticeCount"
@@ -458,8 +458,8 @@
     {
       "module": "FreshGaussian.FiniteCover",
       "file": "FreshGaussian/FiniteCover.lean",
-      "original_sha256": "fa98bd57975b45261ebc02051042278e9a14fde69c22706e45ee3680c15242dd",
-      "body_sha256": "ca131d5d7582fb2fb7f01581031fe1eac6db6287019f2a79cc9c4f094a02726f",
+      "original_sha256": "eccfdc2312459bd05486b5bba062f10ce166879898ce901eaa3a665ef8efa98b",
+      "body_sha256": "f495610a3ae40f0bc15bc50aac73bb88c26c3a7110fc34f2166471cbec7538b4",
       "original_imports": [
         "Mathlib.Algebra.BigOperators.Field",
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
@@ -506,8 +506,8 @@
     {
       "module": "FreshGaussian.IntegerGrids",
       "file": "FreshGaussian/IntegerGrids.lean",
-      "original_sha256": "44510de46cd8fccccc7ce43a0d34a13c99f89967f06b870624aff9444a844aaa",
-      "body_sha256": "308df575b6b98eedeedd11f545d594ac3530d2c740fafacdfcf323f4f742682b",
+      "original_sha256": "3ec6964daf6f27714909c3a45ca3834275fb0ae528bb69e4b0622b51c4b18139",
+      "body_sha256": "53425b301db13ebbad280952ed07ed0bdd7e4b9f45bdc90281369cc3140dba7a",
       "original_imports": [
         "Mathlib.Algebra.Order.Archimedean.Basic",
         "Mathlib.Algebra.Order.Floor.Ring",
@@ -525,8 +525,8 @@
     {
       "module": "FreshGaussian.FiniteEnergy",
       "file": "FreshGaussian/FiniteEnergy.lean",
-      "original_sha256": "be269c39c403aff25a6ef4b7f6bb947dcfaf8c687d99f6a2aee778103050e82a",
-      "body_sha256": "430475d79e2f0b68968a62e70940f14c1cfe42f8833b069342cc9aa5e034b0ea",
+      "original_sha256": "494b5758ebc9eaf562ea939304a1223fcdb5d4182579238c7f56a2e50cda744c",
+      "body_sha256": "de8dc476ad3d2b6f4d8b26447fbe4b3beffaf4327c5925a053330658e1abd615",
       "original_imports": [
         "Mathlib.Analysis.Complex.Norm",
         "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
@@ -534,7 +534,7 @@
       ],
       "candidate_body_lines": [
         6604,
-        7075
+        7073
       ],
       "section_wrapper": "AxleModule32"
     },
@@ -547,16 +547,16 @@
         "FreshGaussian.FiniteEnergy"
       ],
       "candidate_body_lines": [
-        7081,
-        7196
+        7079,
+        7194
       ],
       "section_wrapper": "AxleModule33"
     },
     {
       "module": "FreshGaussian.GlobalEnergy",
       "file": "FreshGaussian/GlobalEnergy.lean",
-      "original_sha256": "10de4e34586b19d47b6813409b385de42a98d77614935a279e34a74f6c2c75c9",
-      "body_sha256": "30e0a7e74004798b160e5a7b853d5b4dd57309489a1bd4fe43eb8e70872d9715",
+      "original_sha256": "89e0e5e9b97b219e7970d105f978822e001513826c80c752e8539e2fbfc5018b",
+      "body_sha256": "6035536ae9ab41a19aa57b1cdebcb6969d91f8d9276ab529e11fcb03f1673fe4",
       "original_imports": [
         "FreshGaussian.FiniteEnergy",
         "FreshGaussian.TreeSubset",
@@ -564,16 +564,16 @@
         "FreshGaussian.Curve"
       ],
       "candidate_body_lines": [
-        7202,
-        7675
+        7200,
+        7673
       ],
       "section_wrapper": "AxleModule34"
     },
     {
       "module": "FreshGaussian.TubeIncidence",
       "file": "FreshGaussian/TubeIncidence.lean",
-      "original_sha256": "b528902cd41b6c5c45b8152ec557ef950354b8f0b1fe2f4891c9b85e9e4d10a7",
-      "body_sha256": "b19e1ac73e21b7eebc3c0eb0c0f6fb42957c48ea5e227bdefbe6ec5a2c3ee73f",
+      "original_sha256": "22359e1fc422b729cf24ada4a818334778629466ca23884458e5c1e57b30be0d",
+      "body_sha256": "1009d7fde96a83930087d01c7c923e4da2a358e1c866704fca8a8738a08ad2b7",
       "original_imports": [
         "FreshGaussian.Curve",
         "FreshGaussian.Arithmetic",
@@ -584,31 +584,31 @@
         "Mathlib.Algebra.BigOperators.Fin"
       ],
       "candidate_body_lines": [
-        7681,
-        8241
+        7679,
+        8239
       ],
       "section_wrapper": "AxleModule35"
     },
     {
       "module": "FreshGaussian.TubeActiveCells",
       "file": "FreshGaussian/TubeActiveCells.lean",
-      "original_sha256": "4709a5b47d66feec9ea60e09cf3e2b1c28569172215b6afe8519d37fc3ae3c65",
-      "body_sha256": "78dbc31c61fa2105210abb1c25c9d26072ee817dce0ac5b5dea945f9047c1aaf",
+      "original_sha256": "49b738708c6c3457f3e5932591e1f79ac34151d7cbb5197ecc16f02a3b56da21",
+      "body_sha256": "c0771eae897a6f1d5acb759bcffb3901110bd1dc4d2b16cf0849e2c99b1da4da",
       "original_imports": [
         "FreshGaussian.TubeIncidence",
         "Mathlib.Data.Int.Interval"
       ],
       "candidate_body_lines": [
-        8247,
-        8376
+        8245,
+        8374
       ],
       "section_wrapper": "AxleModule36"
     },
     {
       "module": "FreshGaussian.TubeBands",
       "file": "FreshGaussian/TubeBands.lean",
-      "original_sha256": "05a3d9fe923d988f355779a6b88e2ddde6ea71528611cd26108cf7b65f1abb3d",
-      "body_sha256": "b5e8ff43e75eed5eda3f2f30475ee68b1e8e03d59533386b4c64de439cd92f5d",
+      "original_sha256": "cae546d6fbfd9ca18bfbfe377338d22335eb10434ef95e2ea1f8519501b6fd5b",
+      "body_sha256": "d162c1eb6eab831272cd0ea07f01919576b266423403b8fc7e6793477b38ea19",
       "original_imports": [
         "Mathlib.Algebra.Order.Archimedean.Basic",
         "Mathlib.Algebra.Ring.GeomSum",
@@ -617,8 +617,8 @@
         "Mathlib.Tactic"
       ],
       "candidate_body_lines": [
-        8382,
-        8728
+        8380,
+        8726
       ],
       "section_wrapper": "AxleModule37"
     },
@@ -633,8 +633,8 @@
         "Mathlib.Tactic"
       ],
       "candidate_body_lines": [
-        8734,
-        8908
+        8732,
+        8906
       ],
       "section_wrapper": "AxleModule38"
     },
@@ -647,8 +647,8 @@
         "FreshGaussian.TubeSummation"
       ],
       "candidate_body_lines": [
-        8914,
-        8974
+        8912,
+        8972
       ],
       "section_wrapper": "AxleModule39"
     },
@@ -663,8 +663,8 @@
         "Mathlib.Tactic"
       ],
       "candidate_body_lines": [
-        8980,
-        9117
+        8978,
+        9115
       ],
       "section_wrapper": "AxleModule40"
     },
@@ -677,16 +677,16 @@
         "FreshGaussian.PrimeCountSieve"
       ],
       "candidate_body_lines": [
-        9123,
-        9280
+        9121,
+        9278
       ],
       "section_wrapper": "AxleModule41"
     },
     {
       "module": "FreshGaussian.TubeLocalPrimes",
       "file": "FreshGaussian/TubeLocalPrimes.lean",
-      "original_sha256": "6a9c46f54719c9122e76fef356a074cb9fd0cc570047e03607b043eb704e5b3c",
-      "body_sha256": "7ba6541171ffb83d1a99ca74da097c847040e7d33bc3e26736e4ca99577ae72f",
+      "original_sha256": "5c18627155939d2880696b4d162751698547a516048c5e0b7a4351a6bfd32006",
+      "body_sha256": "b790e6c8b77dce109ba27b4667116365f3a0f79c786dd2b9f13d0f3e7cbb5ff7",
       "original_imports": [
         "FreshGaussian.TubeIncidence",
         "FreshGaussian.SquareDirections",
@@ -695,16 +695,16 @@
         "FreshGaussian.TubeQuotientShells"
       ],
       "candidate_body_lines": [
-        9286,
-        9655
+        9284,
+        9653
       ],
       "section_wrapper": "AxleModule42"
     },
     {
       "module": "FreshGaussian.TubeClosure",
       "file": "FreshGaussian/TubeClosure.lean",
-      "original_sha256": "052fc0997fa9251c25976a673037294a4b7b9f5bbf8289c08c5208548fdc3c72",
-      "body_sha256": "8bf7924ed397da7bb4646ecfa64496bee247a63fae05f53bb4b1433442d6ef11",
+      "original_sha256": "35cddea25e2eeb8b3e8cd56ef93844416772518b3dec3f6f27ff563fd52f2d4c",
+      "body_sha256": "7e507d886aeca7bcbecac83e6f46e8567f685a7d067297591067ffcfed938616",
       "original_imports": [
         "FreshGaussian.TubeIncidence",
         "FreshGaussian.TubeActiveCells",
@@ -714,8 +714,8 @@
         "FreshGaussian.TubeLocalPrimes"
       ],
       "candidate_body_lines": [
-        9661,
-        10019
+        9659,
+        10017
       ],
       "section_wrapper": "AxleModule43"
     },
@@ -729,54 +729,54 @@
         "FreshGaussian.TubeClosure"
       ],
       "candidate_body_lines": [
-        10025,
-        10057
+        10023,
+        10055
       ],
       "section_wrapper": "AxleModule44"
     },
     {
       "module": "FreshGaussian.AngularRegions",
       "file": "FreshGaussian/AngularRegions.lean",
-      "original_sha256": "a4c7bbe4e7ba01d81e4a118d9e7762d436302f7a6e28046a6313d1edf34a9fdc",
-      "body_sha256": "ab9272c27addefee5da620b41baca9ee30ada938d63a7c04080f2e96bde9c801",
+      "original_sha256": "6804098efc0be2e3ca6ec675f2cb30c56e7266fce29b4fd44aad71bbc2a5c36e",
+      "body_sha256": "83e8691e84d8229b7db6a082727f5aa8d81f03912fa9960ee4ec05d7730876bf",
       "original_imports": [
         "FreshGaussian.GaussianSieveRectangles",
         "Mathlib.Analysis.SpecialFunctions.Complex.Arg",
         "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds"
       ],
       "candidate_body_lines": [
-        10063,
-        10285
+        10061,
+        10282
       ],
       "section_wrapper": "AxleModule45"
     },
     {
       "module": "FreshGaussian.Specification",
       "file": "FreshGaussian/Specification.lean",
-      "original_sha256": "f71977a0c7ca9ac343b079f7da9b95b8f125fdf90b00e2875235d7156d162746",
-      "body_sha256": "56384c736fe9a4fa38eb13de6743233cd2dd34272cd1079fbd48d9347286dc18",
+      "original_sha256": "cacdf06763eb6365cc6b220ff67d72e72c6ee35f1d7960a93f4f3f2f2b6dc1c6",
+      "body_sha256": "eb8ef04debe031234a94d59b052ef3ac636ce29d6922537fb5daf01e783bd796",
       "original_imports": [
         "FreshGaussian.Graph"
       ],
       "candidate_body_lines": [
-        10291,
-        10327
+        10288,
+        10324
       ],
       "section_wrapper": "AxleModule46"
     },
     {
       "module": "FreshGaussian",
       "file": "FreshGaussian.lean",
-      "original_sha256": "b9a52a26174aac5cd12675d44791eeefd0d0ce0012238602ccc806ab80c1261a",
-      "body_sha256": "aa17306b88927d75f75ded75ab6362c4caf3d95b41a03611f6326518ec77d514",
+      "original_sha256": "f8e049ab13b5a672f9de0733afd100c8329fac6e06a86487bd74c4daf0d2698d",
+      "body_sha256": "c62ebf37b2e084569cdf66fcca2b30a86bc62094b726f6d55a55c0973edd56ce",
       "original_imports": [
         "FreshGaussian.Main",
         "FreshGaussian.AngularRegions",
         "FreshGaussian.Specification"
       ],
       "candidate_body_lines": [
-        10333,
-        10336
+        10330,
+        10333
       ],
       "section_wrapper": "AxleModule47"
     }
