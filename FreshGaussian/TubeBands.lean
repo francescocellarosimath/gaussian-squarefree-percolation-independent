@@ -124,7 +124,7 @@ theorem finite_dyadic_min_le_four_sqrt (S : Finset ℕ) (ell e : ℝ)
         rw [haexpr]
         nlinarith
 
-/-- The high-band sieve error has the paper's `2^(-n/8)` decay. -/
+/-- The high-band sieve error decays like `2^(-n/8)`. -/
 theorem finite_high_band_error_le (S : Finset ℕ) (n : ℕ)
     (hhigh : ∀ s ∈ S, 9 * n ≤ 10 * s) :
     ∑ s ∈ S, ((2 : ℝ) ^ n) ^ 2 * ((2 : ℝ) ^ s) ^ (-(5 / 4 : ℝ)) ≤

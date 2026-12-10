@@ -43,7 +43,7 @@ theorem card_integer_cells_overlap_le
 def tubeCellsLevelLabel (C : Finset TubeCell) (n : ℕ) (j : Fin 2) : Finset TubeCell :=
   C.filter (fun c => c.level = n ∧ c.label = j)
 
-/-- The paper's active-cell count, uniformly in both integer offsets. -/
+/-- The active-cell count, uniformly in both integer offsets. -/
 theorem tubeCell_card_level_label_le
     (C : Finset TubeCell) (N : ℝ) (n : ℕ) (j : Fin 2) (hN : 0 ≤ N)
     (hsupport : ∀ c ∈ C, c.left < N ∧ 0 < c.right) :

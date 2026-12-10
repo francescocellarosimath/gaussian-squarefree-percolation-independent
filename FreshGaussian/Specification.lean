@@ -5,7 +5,7 @@ import FreshGaussian.Graph
 
 The distance-zero graph is edgeless and its root component is a singleton.
 These checks supplement the direct definition review; they do not assert the
-paper's existence theorem.
+existence theorem.
 -/
 
 namespace FreshGaussian

@@ -151,7 +151,7 @@ theorem sum_canonicalNatTail_le (N : ℕ) :
     natPairReciprocal (1, 1) = (1 / 4 : ℝ) := by
   norm_num [natPairReciprocal]
 
-/-- The paper's finite three-quarters budget in natural coordinates. -/
+/-- The finite three-quarters budget in natural coordinates. -/
 theorem finite_natPair_reciprocal_budget (F : Finset (ℕ × ℕ))
     (hpos : ∀ p ∈ F, 0 < p.1)
     (hnonunit : (1, 0) ∉ F) :
@@ -222,7 +222,7 @@ theorem canonicalNatCoordinates_injective {z w : GaussianInt}
   · have hy' : (z.im.toNat : ℤ) = (w.im.toNat : ℤ) := by exact_mod_cast hy
     simpa [Int.toNat_of_nonneg hz.2, Int.toNat_of_nonneg hw.2] using hy'
 
-/-- Lemma 1 of the paper for any finite set of canonical nonunit Gaussian
+/-- The finite three-quarters reciprocal-square budget for canonical nonunit Gaussian
 integers. It is stronger than its specialization to prime representatives. -/
 theorem finite_canonical_nonunit_reciprocal_budget (F : Finset GaussianInt)
     (hcanonical : ∀ z ∈ F, Canonical z)

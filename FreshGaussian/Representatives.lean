@@ -2,7 +2,7 @@ import FreshGaussian.Arithmetic
 
 /-!
 Canonical representatives of nonzero Gaussian associate classes. The coordinate convention
-`0 < re` and `0 ≤ im` is the half-open angular interval `[0, π / 2)` used in the paper.
+`0 < re` and `0 ≤ im` selects the half-open angular interval `[0, π / 2)`.
 -/
 
 namespace FreshGaussian

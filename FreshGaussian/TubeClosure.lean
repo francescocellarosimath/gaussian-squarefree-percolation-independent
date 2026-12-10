@@ -15,7 +15,7 @@ noncomputable section
 def TubeCell.beta {N : ℕ} (c : TubeCell) (f : UnitMeshCurve N) : ℝ :=
   gridBeta f.integerSamples c.level c.label c.index
 
-/-- Both actual labelled integer grids share the paper's finite `8N` budget. -/
+/-- Both actual labelled integer grids share the finite `8N` budget. -/
 theorem tubeCell_beta_energy_le_eight_N {N : ℕ} (f : UnitMeshCurve N)
     (C : Finset TubeCell) :
     ∑ c ∈ C, c.length * c.beta f ^ 2 ≤ 8 * (N : ℝ) := by
@@ -250,7 +250,7 @@ theorem tubeLocalCountConstant_nonneg : 0 ≤ tubeLocalCountConstant := by
   unfold tubeLocalCountConstant gaussianPrimeCountConstant
   positivity
 
-/-- Actual assigned gaps satisfy the paper's summed local estimate in every
+/-- Actual assigned gaps satisfy the summed local estimate in every
 active cell, with no angular-counting or interpolation hypothesis remaining. -/
 theorem cellGapCount_local_upper_bound {N : ℕ} {f : UnitMeshCurve N} {W : ℝ}
     {F : Finset GaussianInt} {X : GaussianInt → Finset GaussianInt}
@@ -333,7 +333,7 @@ theorem assigned_tube_incidence_le {N : ℕ} {f : UnitMeshCurve N} {W : ℝ}
   rw [hsum] at hbound
   exact hbound
 
-/-- Proposition 8: absolute constants control repeated incidences of every
+/-- Absolute constants control repeated incidences of every
 finite family of actual Gaussian prime-square tube sets. -/
 theorem exists_tube_incidence_bound :
     ∃ CT : ℝ, 0 < CT ∧ ∃ J0 : ℕ,

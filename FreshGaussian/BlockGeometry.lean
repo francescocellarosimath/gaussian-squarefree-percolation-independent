@@ -5,7 +5,7 @@ import Mathlib.Data.Int.Interval
 /-!
 # Centered Gaussian blocks
 
-The actual half-open blocks of the paper, their partition and cardinality,
+Half-open blocks, their partition and cardinality,
 and the passage from block connectivity to the squarefree distance graph.
 -/
 
@@ -174,7 +174,7 @@ theorem blockSites_biUnion_card (H : ℕ) (hH : 0 < H) (F : Finset LatticeVertex
   · intro a _ b _ hab
     exact blockSites_disjoint H hH hab
 
-/-- For even side length this is exactly the symmetric half-open interval in the paper. -/
+/-- For even side length this is exactly the symmetric half-open interval. -/
 theorem blockLower_add_length (H : ℕ) (hH : Even H) (a : ℤ) :
     blockLower H a + H = (H : ℤ) * a + (H / 2 : ℕ) := by
   obtain ⟨k,hk⟩ := hH
@@ -272,7 +272,7 @@ theorem root_reachable_goodBlockRepresentative (H : ℕ) (hH : 4 ≤ H)
         (goodBlockRepresentative_mem H (0,0) (root_block_good H hH))⟩
   exact hroot.trans (ha.map (goodBlockGraphHom H hpos))
 
-/-- The paper's block lifting lemma, for the actual Gaussian squarefree graph. -/
+/-- Lift a good-block component to the actual Gaussian squarefree graph. -/
 theorem percolates_of_infinite_goodBlockComponent (H : ℕ) (hH : 4 ≤ H)
     (hinf : (goodBlockComponent H).Infinite) : Percolates (3*H) := by
   intro hfinite
@@ -291,7 +291,7 @@ theorem blockLower_cast_eq (H : ℕ) (hH : Even H) (a : ℤ) :
   simp only [blockLower, Int.cast_sub, Int.cast_mul, Int.cast_natCast]
   linarith
 
-/-- Coordinate bounds in the paper's centered real square. -/
+/-- Coordinate bounds in the centered real square. -/
 theorem mem_blockSites_centered_bounds (H : ℕ) (hH : Even H) (a : LatticeVertex)
     {z : GaussianInt} (hz : z ∈ blockSites H a) :
     (H : ℝ)*a.1 - H/2 ≤ (z.re : ℝ) ∧ (z.re : ℝ) < (H : ℝ)*a.1 + H/2 ∧

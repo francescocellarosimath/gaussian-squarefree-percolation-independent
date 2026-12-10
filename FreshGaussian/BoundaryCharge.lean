@@ -5,7 +5,7 @@ import Mathlib.Tactic.NormNum
 /-!
 # Finite crossing charges
 
-This module formalizes the additive crossing-count part of the paper's finite
+This module formalizes the additive crossing-count part of the finite
 boundary argument. It does not assume a Jordan curve theorem or a winding number.
 The extraction of a boundary cycle from a finite block component remains separate.
 -/

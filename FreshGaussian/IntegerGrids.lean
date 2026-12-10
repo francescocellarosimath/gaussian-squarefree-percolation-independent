@@ -6,11 +6,11 @@ import Mathlib.Order.Interval.Set.LinearOrder
 import Mathlib.Tactic
 
 /-!
-# The paper's two integer dyadic grids
+# Two integer dyadic grids
 
 Only nonnegative levels occur.  A recursive integer offset avoids introducing
-rational endpoints; `three_mul_gridOffset` identifies it with the formula in
-the paper.  Grid labels `0` and `1` give the two grids used there.
+rational endpoints; `three_mul_gridOffset` identifies it with its explicit
+integer formula. Grid labels `0` and `1` distinguish the two grids.
 -/
 
 namespace FreshGaussian
@@ -52,7 +52,7 @@ theorem dyadicScale_pos (n : ℕ) : 0 < dyadicScale n := by
   | zero => rfl
   | succ n ih => simp [gridOffset, ih]
 
-/-- This identity proves both the explicit paper formula and its integrality. -/
+/-- This identity proves both the explicit offset formula and its integrality. -/
 theorem three_mul_gridOffset (n : ℕ) (j : ℤ) :
     3 * gridOffset n j = j * ((-2) ^ n - 1) := by
   induction n with
@@ -251,8 +251,8 @@ theorem grid_capture_of_no_endpoint {n : ℕ} {j : ℤ} {x y : ℝ} (hxy : x ≤
   exact ⟨m, by simpa only [gridEndpoint, Int.cast_add, Int.cast_mul, Int.cast_one] using hm⟩
 
 /--
-The deterministic two-grid rule of the paper.  The lower scale bound alone
-suffices for capture; the additional upper bound in the paper selects its scale.
+A deterministic two-grid capture rule. The lower scale bound alone
+suffices for capture; an upper scale bound is used separately to select the level.
 -/
 theorem two_grid_capture {n : ℕ} {x y d : ℝ} (hd : 2 ≤ d)
     (hlen : y - x = d) (hscale : 8 * d ≤ (dyadicScale n : ℝ)) :
@@ -290,7 +290,7 @@ theorem two_grid_capture_set {n : ℕ} {x y d : ℝ} (hd : 2 ≤ d)
   exact ⟨lt_of_lt_of_le hl ht.1, lt_of_le_of_lt ht.2 hr⟩
 
 
-/-- A nonnegative dyadic level with the scale prescribed by the paper always exists. -/
+/-- A nonnegative dyadic level with the required lower and upper scale bounds exists. -/
 theorem exists_capture_scale {d : ℝ} (hd : 2 ≤ d) :
     ∃ n : ℕ, 8 * d ≤ (dyadicScale n : ℝ) ∧ (dyadicScale n : ℝ) < 16 * d := by
   have hcast (n : ℕ) : (dyadicScale n : ℝ) = (2 : ℝ) ^ n := by

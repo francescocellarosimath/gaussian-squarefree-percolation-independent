@@ -4,7 +4,7 @@ import Mathlib.Data.Int.Interval
 import Mathlib.Data.Set.Finite.Lattice
 
 /-!
-The exact Euclidean distance graph in the paper, with the equivalence between its infinite-component
+The Euclidean distance graph, with the equivalence between its infinite-component
 and finite-path formulations. The target percolation proposition is defined, not asserted.
 -/
 
@@ -18,7 +18,7 @@ def root : Site := ⟨1, isSquarefreeSite_one⟩
 
 @[simp] theorem root_val : (root : GaussianInt) = 1 := rfl
 
-/-- The paper's graph: distinct sites at Euclidean distance at most the natural step bound. -/
+/-- The graph: distinct sites at Euclidean distance at most the natural step bound. -/
 def distanceGraph (D : ℕ) : SimpleGraph Site where
   Adj z w := z ≠ w ∧ ‖((z : GaussianInt) : ℂ) - ((w : GaussianInt) : ℂ)‖ ≤ (D : ℝ)
   symm := ⟨fun z w h => ⟨h.1.symm, by simpa only [norm_sub_rev] using h.2⟩⟩

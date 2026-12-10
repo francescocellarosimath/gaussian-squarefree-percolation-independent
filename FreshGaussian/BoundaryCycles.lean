@@ -206,7 +206,7 @@ theorem exists_nonzero_charge_closedTrail (src dst : E → V) (hb : EdgeBalanced
   rwa [cycle_sum_eq p hs ha]
 
 
-/-- Application to the paper's positive-axis crossing count. -/
+/-- Application to the positive-axis crossing count. -/
 theorem balanced_lattice_crossing_trail (src dst : E → LatticeVertex)
     (hb : EdgeBalanced src dst)
     (hcharge : (∑ e, positiveAxisCharge (src e) (dst e)) ≠ 0) :

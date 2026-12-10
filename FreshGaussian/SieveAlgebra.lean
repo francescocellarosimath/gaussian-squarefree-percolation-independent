@@ -133,7 +133,7 @@ theorem selberg_diagonalization_of_transform (D : Finset ι) (R : Finset κ)
   intro r hr
   rw [htransform r hr]
 
-/-- The last normalization in the paper: the optimal diagonal value is `1/G`.
+/-- The optimal diagonal value of the normalized quadratic form is `1/G`.
 Only nonvanishing of `phi` and the normalizing sum is required. -/
 theorem selberg_normalized_diagonal (R : Finset κ) (phi mu : κ → ℝ)
     (hphi : ∀ r ∈ R, phi r ≠ 0) (hmu : ∀ r ∈ R, mu r ^ 2 = 1)
@@ -613,8 +613,8 @@ theorem support_mobius_sign_sq (r : Finset π) : ((-1 : ℝ) ^ r.card) ^ 2 = 1 :
   norm_num
 
 /-- Explicit Selberg weights attain the exact quadratic value `1/G`.
-This is the finite identity in the paper, in its squarefree prime-support
-model, with every combinatorial inversion proved above. -/
+The identity uses the squarefree prime-support model, with every
+combinatorial inversion proved above. -/
 theorem support_optimal_quadratic_value (N : π → ℝ) (D : Finset (Finset π))
     (hclosed : ∀ u ∈ D, ∀ d, d ⊆ u → d ∈ D)
     (hnorm : ∀ d ∈ D, supportNorm N d ≠ 0)

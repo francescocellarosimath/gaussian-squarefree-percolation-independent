@@ -18,7 +18,7 @@ namespace FreshGaussian
 open scoped BigOperators
 noncomputable section
 
-/-- A labelled cell of one of the paper's two integer grids. -/
+/-- A labelled cell of one of the two integer grids. -/
 structure TubeCell where
   level : ℕ
   label : Fin 2
@@ -164,7 +164,7 @@ theorem OrderedTubeWitnesses.gap_le_duration {N : ℕ} {f : UnitMeshCurve N} {W 
   dsimp [OrderedTubeWitnesses.gapLength]
   linarith
 
-/-- Each sufficiently long consecutive gap has the paper's actual strict dyadic capture. -/
+/-- Each sufficiently long consecutive gap has the actual strict dyadic capture. -/
 theorem OrderedTubeWitnesses.gap_capture {N : ℕ} {f : UnitMeshCurve N} {W : ℝ}
     {p : GaussianInt} {X : Finset GaussianInt} (o : OrderedTubeWitnesses f W p X)
     (i : Fin (X.card - 1)) (hd : 2 ≤ o.gapLength i) :
@@ -245,7 +245,7 @@ theorem CapturedTubeGap.four_q_le_length {N : ℕ} {f : UnitMeshCurve N} {W : �
 abbrev TubeGapIndex (F : Finset GaussianInt) (X : GaussianInt → Finset GaussianInt) :=
   Σ p : {p // p ∈ F}, Fin ((X p).card - 1)
 
-/-- Its cardinality is exactly the repeated-incidence quantity in Proposition 8. -/
+/-- Its cardinality is exactly the number of repeated lattice incidences. -/
 theorem card_tubeGapIndex (F : Finset GaussianInt) (X : GaussianInt → Finset GaussianInt) :
     Fintype.card (TubeGapIndex F X) = ∑ p ∈ F, ((X p).card - 1) := by
   classical

@@ -11,7 +11,7 @@ All Gaussian integers, primes, and squarefreeness predicates are the standard Ma
 
 namespace FreshGaussian
 
-/-- The sites in the paper: nonzero squarefree Gaussian integers. -/
+/-- Nonzero squarefree Gaussian integers are the graph's sites. -/
 def IsSquarefreeSite (z : GaussianInt) : Prop := z ≠ 0 ∧ Squarefree z
 
 /-- The integer-valued Gaussian norm, regarded as a natural number. -/
@@ -38,7 +38,7 @@ theorem one_le_q {z : GaussianInt} (hz : z ≠ 0) : 1 ≤ q z := by
 @[simp] theorem q_cast (z : GaussianInt) : (q z : ℝ) = Complex.normSq (z : ℂ) := by
   rw [q, GaussianInt.natCast_natAbs_norm, GaussianInt.intCast_real_norm]
 
-/-- Multiplicativity of the paper's squared Euclidean norm. -/
+/-- Multiplicativity of the squared Euclidean norm. -/
 theorem gaussian_norm_mul (z w : GaussianInt) :
     (z * w).norm = z.norm * w.norm := Zsqrtd.norm_mul z w
 
@@ -73,7 +73,7 @@ theorem two_le_q_of_prime {p : GaussianInt} (hp : Prime p) : 2 ≤ q p := by
 /-- The imaginary Gaussian unit. -/
 def gaussianI : GaussianInt := ⟨0, 1⟩
 
-/-- Gaussian units are exactly the four units listed in the paper. -/
+/-- Gaussian units are precisely `1`, `-1`, `i`, and `-i`. -/
 theorem isUnit_iff_four (z : GaussianInt) :
     IsUnit z ↔ z = 1 ∨ z = -1 ∨ z = gaussianI ∨ z = -gaussianI := by
   constructor
@@ -97,7 +97,7 @@ theorem squarefree_iff_prime_sq_not_dvd {z : GaussianInt} (hz : z ≠ 0) :
   simpa only [← UniqueFactorizationMonoid.irreducible_iff_prime, pow_two] using
     (squarefree_iff_no_irreducibles hz)
 
-/-- Equivalence of the standard predicate with the definition in the paper. -/
+/-- The standard squarefree-site predicate is equivalent to prime-square nondivisibility. -/
 theorem isSquarefreeSite_iff (z : GaussianInt) :
     IsSquarefreeSite z ↔ z ≠ 0 ∧ ∀ p : GaussianInt, Prime p → ¬ p ^ 2 ∣ z := by
   constructor
@@ -147,7 +147,7 @@ theorem q_le_complex_dist_of_sq_dvd {p z w : GaussianInt}
   simpa only [map_sub] using
     q_le_complex_norm_of_sq_dvd (sub_ne_zero.mpr hzw) (dvd_sub hz hw)
 
-/-- A prime-square witness with precisely the cutoff used in the paper. -/
+/-- A prime-square divisor witness satisfying `q p ≤ ‖(z : ℂ)‖`. -/
 theorem exists_prime_sq_witness {z : GaussianInt} (hz : z ≠ 0) (hs : ¬ Squarefree z) :
     ∃ p w : GaussianInt, Prime p ∧ w ≠ 0 ∧ z = p ^ 2 * w ∧
       (q p : ℝ) ≤ ‖(z : ℂ)‖ := by

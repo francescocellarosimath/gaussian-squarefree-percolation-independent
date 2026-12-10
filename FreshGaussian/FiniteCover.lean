@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Finite covering and the final choice of scale
 
-These are the finite combinatorial and numerical steps of the supplied paper.
+These finite combinatorial and numerical steps complete the covering contradiction.
 The analytic estimate for the small-prime cover, the tube estimate, and the
 boundary certificate remain explicit hypotheses when they are used.
 -/
@@ -54,7 +54,7 @@ theorem card_biUnion_le_linear {ι α : Type*} [DecidableEq α]
     exact_mod_cast card_biUnion_le_card_add_sum_predCard F X
   linarith
 
-/-- The numerical obstruction in the last display of the paper. -/
+/-- The numerical obstruction underlying the final covering contradiction. -/
 theorem finite_cover_inequalities_impossible (b H A K L : ℝ)
     (hb : 0 < b) (hK : 0 ≤ K)
     (hcover : b * H ^ 2 ≤ b * A + K * L)
@@ -89,7 +89,7 @@ theorem finite_cover_impossible {ι α : Type*} [DecidableEq α]
     (by exact_mod_cast hb) hK _ hlength hscale
   linarith
 
-/-- A quantified form of the paper's small-cover ratio estimate. -/
+/-- A quantified small-prime cover ratio estimate. -/
 def HasSmallCoverRatio (A : ℕ → ℝ) : Prop :=
   ∀ δ : ℝ, 0 < δ → ∃ H₀ : ℕ, ∀ H : ℕ, H₀ ≤ H → 4 ≤ H →
     A H / (H : ℝ) ^ 2 ≤ (3 / 4 : ℝ) + δ
@@ -149,7 +149,7 @@ theorem dyadic_cutoff_identity (k : ℕ) :
     _ = 2 ^ (k * 2 + 4) := (pow_add 2 (k * 2) 4).symm
     _ = 2 ^ (2 * k + 4) := by rw [Nat.mul_comm k 2]
 
-/-- The particular error term displayed in the paper. -/
+/-- The error term in the small-prime cover ratio estimate. -/
 noncomputable def smallCoverError (C H : ℝ) : ℝ :=
   4 * (2 + Real.log (16 * H ^ 2)) / H + 64 * C / Real.log (16 * H ^ 2)
 

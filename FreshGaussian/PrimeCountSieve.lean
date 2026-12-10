@@ -200,7 +200,7 @@ theorem card_finite_gaussian_primes_norm_le
   unfold gaussianPrimeCountConstant
   nlinarith
 
-/-- The paper's actual canonical prime counting function at real cutoffs. -/
+/-- The actual canonical prime counting function at real cutoffs. -/
 theorem card_canonicalPrimesLEReal_sieve_le (X : ℝ) (hX : 2 ≤ X) :
     ((canonicalPrimesLEReal X).card : ℝ) ≤ gaussianPrimeCountConstant * X / Real.log X := by
   apply card_finite_gaussian_primes_norm_le (canonicalPrimesLEReal X) X hX

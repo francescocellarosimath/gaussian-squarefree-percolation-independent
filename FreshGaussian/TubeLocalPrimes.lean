@@ -184,7 +184,7 @@ theorem cell_prime_quotient {N : ℕ} {f : UnitMeshCurve N} {W : ℝ}
     rw [he, ← mul_assoc] at htrans
     exact htrans
 
-/-- The paper's combined interpolation and tube-width error on a labelled cell. -/
+/-- The combined interpolation and tube-width error on a labelled cell. -/
 def TubeCell.flatness {N : ℕ} (c : TubeCell) (f : UnitMeshCurve N) (W : ℝ) : ℝ :=
   gridBeta f.integerSamples c.level c.label c.index + W / c.length
 

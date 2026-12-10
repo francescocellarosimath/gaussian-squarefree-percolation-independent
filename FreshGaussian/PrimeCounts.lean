@@ -100,7 +100,7 @@ theorem coordinates_le_sqrt {z : GaussianInt} {R : ℕ} (hz : q z ≤ R) :
     nlinarith [sq_nonneg z.re]
   exact ⟨Nat.le_sqrt'.mpr (hx.trans hz), Nat.le_sqrt'.mpr (hy.trans hz)⟩
 
-/-- The containing integer square gives the paper's crude constant nine. -/
+/-- The containing integer square gives the crude constant nine. -/
 theorem card_gaussianQBall_le (R : ℕ) (hR : 1 ≤ R) :
     (gaussianQBall R).card ≤ 9 * R := by
   classical
@@ -264,7 +264,7 @@ theorem finite_canonical_reciprocal_le (F : Finset GaussianInt) (R : ℕ)
       (sum_canonicalNatInitialShells_invNorm_le R)
 
 /-- A fixed-constant logarithmic reciprocal bound, sufficient for the qualitative
-completion. The paper's sharper `2 + log R` uses the square-root shell cutoff. -/
+completion. The sharper `2 + log R` bound uses the square-root shell cutoff. -/
 theorem finite_canonical_reciprocal_log_le (F : Finset GaussianInt) (R : ℕ)
     (hcanonical : ∀ z ∈ F, Canonical z) (hbound : ∀ z ∈ F, q z ≤ R) :
     (∑ z ∈ F, 1 / (q z : ℝ)) ≤ 2 * (1 + Real.log (R : ℝ)) := by
@@ -361,7 +361,7 @@ theorem harmonic_le_sum_canonicalQBall_reciprocal (M R : ℕ) (hMR : 2 * M ^ 2 �
   exact hlow.trans (Finset.sum_le_sum_of_subset_of_nonneg hsub
     (fun _ _ _ => by positivity))
 
-/-- Using the square-root cutoff retains the paper's precise logarithmic
+/-- Using the square-root cutoff gives the precise logarithmic
 coefficient. -/
 theorem finite_canonical_reciprocal_sqrt_le (F : Finset GaussianInt) (R : ℕ)
     (hcanonical : ∀ z ∈ F, Canonical z) (hbound : ∀ z ∈ F, q z ≤ R) :
@@ -392,7 +392,7 @@ theorem finite_canonical_reciprocal_sqrt_le (F : Finset GaussianInt) (R : ℕ)
     (fun p _ _ => natPairInvNorm_nonneg p)).trans
       (sum_canonicalNatInitialShells_invNorm_le (Nat.sqrt R))
 
-/-- The exact logarithmic first-power reciprocal bound from the paper. -/
+/-- The exact logarithmic first-power reciprocal bound. -/
 theorem finite_canonical_reciprocal_two_add_log_le (F : Finset GaussianInt) (R : ℕ)
     (hcanonical : ∀ z ∈ F, Canonical z) (hbound : ∀ z ∈ F, q z ≤ R) :
     (∑ z ∈ F, 1 / (q z : ℝ)) ≤ 2 + Real.log (R : ℝ) := by

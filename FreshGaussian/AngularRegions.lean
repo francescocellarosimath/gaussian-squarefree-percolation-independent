@@ -85,7 +85,7 @@ annulus; no geometric enclosure hypothesis remains. -/
     exact mem_stripRectanglePoints_of_norm_le _ _ _ z hn
       (abs_im_angleIsometry_le_of_arg_mem a δ _ (z : ℂ) hδ hn hz.2.2.1 hz.2.2.2)
 
-/-- The paper's angular upper sieve for an ordinary argument interval. It
+/-- The angular upper sieve for an ordinary argument interval. It
 counts actual Gaussian primes and is uniform in the angle and interval
 length. Canonical associate representatives are a special case. -/
 theorem gaussian_primes_arg_interval_upper_bound
@@ -162,8 +162,7 @@ theorem card_angularPrimes_le (T a δ : ℝ) (hT : 65536 ≤ T) (hδ : 0 ≤ δ)
     have hp' := (mem_angularPrimes T a δ hT0 hδ p).mp hp
     exact ⟨hp'.2.2.1, hp'.2.2.2.1⟩
 
-/-- Canonical Gaussian representatives have precisely the paper's
-half-open argument range. -/
+/-- Canonical Gaussian representatives have argument in `[0, π / 2)`. -/
 theorem Canonical.arg_mem {z : GaussianInt} (hz : Canonical z) :
     Complex.arg (z : ℂ) ∈ Set.Ico 0 (Real.pi / 2) := by
   have hre : 0 < (z : ℂ).re := by
@@ -205,7 +204,7 @@ noncomputable def circularAngularPrimes (T : ℝ) (A : CircularAngularInterval) 
     mem_angularPrimes T _ A.length hT A.length_nonneg, CircularAngularInterval.Contains]
   tauto
 
-/-- The paper's angular upper bound, with one absolute pair of constants
+/-- The angular upper bound, with one absolute pair of constants
 for all actual circular intervals and all sufficiently large real bands.
 No prime number theorem or classification of Gaussian primes is used. -/
 theorem card_circularAngularPrimes_le (T : ℝ) (hT : 65536 ≤ T)

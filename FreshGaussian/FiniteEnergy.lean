@@ -5,8 +5,7 @@ import Mathlib.Tactic
 /-!
 # Finite midpoint and interpolation energy
 
-This file independently formalizes the finite algebra in the finite interpolation
-energy section of `gaussian_squarefree_qualitative.tex`.  The dyadic tree below
+This file proves finite midpoint and interpolation-energy bounds. The dyadic tree below
 uses integer vertices directly and terminates at unit intervals. A recursive
 deviation envelope gives a finite interpolation-energy bound from the midpoint
 energy budget.
@@ -198,7 +197,7 @@ theorem dyadic_leaf_energy_le_support (v : ℕ → ℂ) (N : ℕ)
   rw [dyadic_leaf_energy_eq_sum]
   linarith
 
-/-- The paper's `N/4` midpoint budget for a finite integer dyadic subtree. -/
+/-- The `N/4` midpoint budget for a finite integer dyadic subtree. -/
 theorem dyadic_defect_energy_le_support_quarter (v : ℕ → ℂ) (N : ℕ)
     (hv : ∀ k < N, ‖v (k + 1) - v k‖ ≤ 1)
     (hstop : ∀ k, N ≤ k → v (k + 1) = v k) (n k : ℕ) :
@@ -422,9 +421,8 @@ theorem dyadic_envelope_energy_le_twelve (v : ℕ → ℂ) (n k : ℕ) :
   have hn : 0 ≤ dyadicDeviationEnvelope v n k ^ 2 / (2 : ℝ) ^ n := by positivity
   linarith
 
-/-- A complete finite-tree interpolation bound. The constant three here is a
-slightly stronger bound than the paper's four, obtained from the same midpoint
-energy by a recursive envelope estimate. -/
+/-- A complete finite-tree interpolation bound with constant three, obtained
+from the midpoint energy by a recursive envelope estimate. -/
 theorem dyadic_interpolation_envelope_energy_le_three_N (v : ℕ → ℂ) (N : ℕ)
     (hv : ∀ k < N, ‖v (k + 1) - v k‖ ≤ 1)
     (hstop : ∀ k, N ≤ k → v (k + 1) = v k) (n k : ℕ) :
@@ -463,7 +461,7 @@ theorem dyadic_max_interpolation_energy_le_three_N (v : ℕ → ℂ) (N : ℕ)
   (dyadic_max_energy_le_envelope v n k).trans
     (dyadic_interpolation_envelope_energy_le_three_N v N hv hstop n k)
 
-/-- In particular the finite descendant-tree version of the paper's `4N` bound. -/
+/-- The finite descendant-tree interpolation-energy bound with constant four. -/
 theorem dyadic_max_interpolation_energy_le_four_N (v : ℕ → ℂ) (N : ℕ)
     (hv : ∀ k < N, ‖v (k + 1) - v k‖ ≤ 1)
     (hstop : ∀ k, N ≤ k → v (k + 1) = v k) (n k : ℕ) :

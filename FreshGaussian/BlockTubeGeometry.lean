@@ -133,7 +133,7 @@ theorem boundaryTrail_side_norm_le {A : Finset LatticeVertex}
         (mul_le_mul_of_nonneg_left hv₂ hu.1)
     _ = (t.length * H : ℕ) / (2:ℝ) := by push_cast; ring
 
-/-- The sites on the right of a crossing boundary have the paper's radius estimate. -/
+/-- The sites on the right of a crossing boundary have the radius estimate. -/
 theorem boundaryTrailSites_norm_le (H : ℕ) (hH : 0 < H) (heven : Even H)
     {A : Finset LatticeVertex}
     (t : DirectedClosedTrail (boundaryBlockSrc A) (boundaryBlockDst A))

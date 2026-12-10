@@ -423,7 +423,7 @@ theorem gridMaxDeviation_attained (w : ℤ → ℂ) (n : ℕ) (j m : ℤ) :
   · rw [gridMaxDeviation_eq_max, he]
     simp only [add_sub_cancel_left, Int.cast_natCast]
 
-/-- The paper's dimensionless flatness of a grid cell. -/
+/-- The dimensionless flatness of a grid cell. -/
 def gridBeta (w : ℤ → ℂ) (n : ℕ) (j m : ℤ) : ℝ :=
   gridMaxDeviation w n j m / (2 : ℝ) ^ n
 
@@ -434,7 +434,7 @@ theorem gridBeta_energy (w : ℤ → ℂ) (n : ℕ) (j m : ℤ) :
   field_simp
 
 /-- Actual maximum energy for every finite family in either shifted integer
-grid, with a slightly stronger constant than the paper's four. -/
+grid, with constant three. -/
 theorem finite_grid_family_max_energy_le_three_N (w : ℤ → ℂ) (N : ℕ)
     (hv : ∀ i : ℤ, 0 ≤ i → i < N → ‖w (i + 1) - w i‖ ≤ 1)
     (hz : ∀ i : ℤ, i < 0 ∨ (N : ℤ) ≤ i → w (i + 1) = w i)
@@ -457,7 +457,7 @@ theorem finite_grid_family_max_energy_le_three_N (w : ℤ → ℂ) (N : ℕ)
       exact ⟨(hbound p hp).2.1, (hbound p hp).2.2⟩
     _ ≤ 3 * (N : ℝ) := translated_dyadic_max_le_three_N w N hv hz a T
 
-/-- The paper's finite interpolation-energy lemma for the actual stopped
+/-- The finite interpolation-energy lemma for the actual stopped
 unit-mesh curve and every finite family of actual shifted-grid cells. -/
 theorem UnitMeshCurve.finite_interpolation_energy {N : ℕ} (f : UnitMeshCurve N)
     (F : Finset (ℕ × ℤ)) (j : ℤ) :

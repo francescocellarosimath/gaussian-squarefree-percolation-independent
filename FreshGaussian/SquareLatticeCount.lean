@@ -83,7 +83,7 @@ theorem card_mul_in_square_le (S : Finset GaussianInt) (d a : ℂ) (hd : d ≠ 0
       ring
 
 /-- The actual square-divisibility population in any finite set of sites
-inside a translated half-open square satisfies the paper's uniform bound. -/
+inside a translated half-open square satisfies the uniform bound. -/
 theorem card_sq_dvd_in_rectangle_le (F : Finset GaussianInt) (p : GaussianInt)
     (hp : p ≠ 0) (a : ℂ) (H : ℝ) (hH : 0 ≤ H)
     (hF : ∀ z ∈ F, (z : ℂ) ∈ complexRectangle a (a + ⟨H, H⟩)) :
