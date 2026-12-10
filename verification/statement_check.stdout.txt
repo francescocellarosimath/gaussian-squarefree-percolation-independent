@@ -1,0 +1,37 @@
+FreshGaussian.exists_infinite_component : ∃ D, LE.le.{0} 1 D ∧ Set.Infinite.{0} (FreshGaussian.rootComponent D)
+FreshGaussian.exists_infinite_connected_component :
+  ∃ D,
+    LE.le.{0} 1 D ∧
+      Set.Infinite.{0}
+        (SimpleGraph.ConnectedComponent.supp.{0}
+          (SimpleGraph.connectedComponentMk.{0} (FreshGaussian.distanceGraph D) FreshGaussian.root))
+FreshGaussian.exists_unbounded_reachable :
+  ∃ D,
+    LE.le.{0} 1 D ∧
+      ∀ (R : ℕ),
+        ∃ z,
+          SimpleGraph.Reachable.{0} (FreshGaussian.distanceGraph D) FreshGaussian.root z ∧
+            LT.lt.{0} (↑R) (norm.{0} (GaussianInt.toComplex ↑z))
+def FreshGaussian.IsSquarefreeSite : GaussianInt → Prop :=
+fun z => Ne.{1} z 0 ∧ Squarefree.{0} z
+@[reducible] def FreshGaussian.Site : Type :=
+Subtype.{1} fun z => FreshGaussian.IsSquarefreeSite z
+def FreshGaussian.root : FreshGaussian.Site :=
+Subtype.mk.{1} 1 FreshGaussian.isSquarefreeSite_one
+def FreshGaussian.distanceGraph : ℕ → SimpleGraph.{0} FreshGaussian.Site :=
+fun D =>
+  SimpleGraph.mk.{0}
+    (fun z w =>
+      Ne.{1} z w ∧ LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} (GaussianInt.toComplex ↑z) (GaussianInt.toComplex ↑w))) ↑D)
+    ⋯ ⋯
+def FreshGaussian.rootComponent : ℕ → Set.{0} FreshGaussian.Site :=
+fun D => Set.ofPred.{0} fun z => SimpleGraph.Reachable.{0} (FreshGaussian.distanceGraph D) FreshGaussian.root z
+def FreshGaussian.Percolates : ℕ → Prop :=
+fun D => Set.Infinite.{0} (FreshGaussian.rootComponent D)
+def FreshGaussian.MainStatement : Prop :=
+∃ D, LE.le.{0} 1 D ∧ FreshGaussian.Percolates D
+def FreshGaussian.FinitePathStatement : Prop :=
+∃ D, LE.le.{0} 1 D ∧ FreshGaussian.EscapesEveryRadius D
+'FreshGaussian.exists_infinite_component' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'FreshGaussian.exists_infinite_connected_component' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'FreshGaussian.exists_unbounded_reachable' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

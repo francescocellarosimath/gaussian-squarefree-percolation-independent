@@ -1,0 +1,21 @@
+import FreshGaussian
+
+set_option pp.universes true
+set_option pp.proofs false
+
+#check FreshGaussian.exists_infinite_component
+#check FreshGaussian.exists_infinite_connected_component
+#check FreshGaussian.exists_unbounded_reachable
+
+#print FreshGaussian.IsSquarefreeSite
+#print FreshGaussian.Site
+#print FreshGaussian.root
+#print FreshGaussian.distanceGraph
+#print FreshGaussian.rootComponent
+#print FreshGaussian.Percolates
+#print FreshGaussian.MainStatement
+#print FreshGaussian.FinitePathStatement
+
+#print axioms FreshGaussian.exists_infinite_component
+#print axioms FreshGaussian.exists_infinite_connected_component
+#print axioms FreshGaussian.exists_unbounded_reachable
