@@ -1,0 +1,39 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and audit proof
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: 'false'
+      - name: Check source and recorded AXLE verification
+        run: python3 scripts/check_verification.py
+      - name: Build, audit axioms, and replay the Lean kernel
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: 'false'
+          build: 'true'
+          build-args: '--wfail'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+          axiom-audit: 'true'
+          axiom-audit-root: FreshGaussian
+          axiom-audit-allow: propext,Classical.choice,Quot.sound
+          leanchecker: 'true'
+          leanchecker-args: '--verbose FreshGaussian'
