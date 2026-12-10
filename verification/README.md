@@ -3,6 +3,8 @@
 The theorem is stated in the repository README and proved in
 [Main.lean](../FreshGaussian/Main.lean). The complete modular proof has
 47 files in `FreshGaussian/`, plus the root `FreshGaussian.lean`.
+A [verification overview](FINAL_VERIFICATION.json) lists the targets, pinned
+build environment, and current external verification record.
 
 ## AXLE
 

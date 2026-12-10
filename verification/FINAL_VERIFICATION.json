@@ -1,390 +1,47 @@
 {
-  "status": "complete; all polished-source checks passed",
-  "scope": "Unconditional qualitative finite-D Gaussian squarefree percolation, with root 1",
-  "inventory": {
-    "proof_modules": 47,
-    "source_files_including_root": 48,
-    "physical_lines": 10231,
-    "nonblank_lines": 9223,
-    "blank_lines": 1008,
-    "baseline_physical_lines": 10467,
-    "physical_lines_removed": 236,
-    "deleted_source_declarations": 14,
-    "changed_proof_modules": 18
-  },
-  "mathematical_input": {
-    "paper_date": "2026-12-07",
-    "source_version": 0,
-    "sources": [
-      {
-        "file": "paper/gaussian_squarefree_qualitative.tex",
-        "bytes": 35419,
-        "sha256": "9fc13559d31ccae3add65a34d91c6e0d8ce7d26aef8e67731b6c95108a1400c2"
-      },
-      {
-        "file": "paper/gaussian_squarefree_qualitative.pdf",
-        "bytes": 176979,
-        "sha256": "a456142b2f0e77b4776c03f1e5a0443fba06f565f2b9f169f0d9ad4d47ebec5d"
-      }
-    ]
-  },
-  "independence": {
-    "authorized_baseline": "Completed independent FreshGaussian development",
-    "earlier_deepseek_formalization_consulted": false
-  },
+  "scope": "Verification of bounded-step percolation on nonzero squarefree Gaussian integers",
+  "main_theorems": [
+    "FreshGaussian.exists_infinite_component",
+    "FreshGaussian.exists_infinite_connected_component",
+    "FreshGaussian.exists_unbounded_reachable"
+  ],
   "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
   "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
-  "strict_options": {
-    "warningAsError": true,
-    "linter.unusedVariables.analyzeTactics": true
+  "proof_modules": 47,
+  "source_files_including_root": 48,
+  "source_manifest": "axle/merge_manifest.json",
+  "source_configuration": "axle/source_configuration.json",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_verification": {
+    "service": "AXLE / Axiom Lean Engine",
+    "okay": true,
+    "request_id": "1bad9f2a-8213-457e-8891-bd379e3845b1",
+    "completed_at_utc": "2026-12-10T13:45:05.747852+00:00",
+    "candidate_sha256": "ca2acb8e4e5767261f0294a8dbd4dfd86fa9f9535346dd7f084b2377e91279ae",
+    "response_sha256": "b543a2ecdb6a70f8dc44a341ffb666f01423ef3c7f32940684307438597b208f",
+    "compiler_errors": [],
+    "compiler_warnings": [],
+    "failed_declarations": [],
+    "permitted_sorries": [],
+    "allow_statement_axioms": false,
+    "request": "axle/request.json",
+    "response": "axle/response.json",
+    "summary": "axle/verification_summary.json"
   },
-  "build": {
-    "command": [
-      "lake",
-      "--wfail",
-      "build",
-      "FreshGaussian"
-    ],
-    "exit_code": 0,
-    "duration_seconds": 85.958,
-    "warnings_as_errors": true,
-    "strong_unused_tactic_linter": true
-  },
-  "build_warning_count": 0,
-  "axiom_audit": {
-    "command": [
-      "lake",
-      "env",
-      "/workspace/shared/lean_fresh_tools/axiom-audit/.lake/build/bin/axiom-audit",
-      "--root",
-      "FreshGaussian",
-      "--allow",
-      "propext,Classical.choice,Quot.sound",
-      "--json"
-    ],
-    "working_directory": "/workspace/scratch/cbbe5fa70b5c/gaussian_squarefree_polished",
-    "started_at_utc": "2026-12-10T04:13:31.663608+00:00",
-    "completed_at_utc": "2026-12-10T04:13:40.266372+00:00",
-    "exit_code": 0,
-    "duration_seconds": 8.602,
-    "stdout_record": "axiom_audit.stdout.json",
-    "stderr_record": "axiom_audit.stderr.log",
-    "audited_declaration_count": 1601,
-    "allowed_axioms": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "axioms_used": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "violation_count": 0,
-    "audit_ok": true
-  },
-  "statement_check": {
-    "command": [
-      "lake",
-      "env",
-      "lean",
-      "-Dlinter.unusedVariables.analyzeTactics=true",
-      "-DwarningAsError=true",
-      "-M4096",
-      "/tmp/fresh_polished_statement_check.lean"
-    ],
-    "working_directory": "/workspace/scratch/cbbe5fa70b5c/gaussian_squarefree_polished",
-    "started_at_utc": "2026-12-10T04:13:29.549349+00:00",
-    "completed_at_utc": "2026-12-10T04:13:31.663245+00:00",
-    "exit_code": 0,
-    "duration_seconds": 2.113,
-    "stdout_record": "statement_check.stdout.txt",
-    "stderr_record": "statement_check.stderr.log"
-  },
-  "source_review": {
-    "status": "passed",
-    "record": "source_review.json",
-    "checks": {
-      "exactly_47_project_modules": true,
-      "three_expected_entry_imports": true,
-      "entry_imports_cover_every_project_module": true,
-      "main_graph_specification_arithmetic_angular_files_unchanged": true,
-      "all_retained_declaration_signature_prefixes_unchanged": true,
-      "no_new_declarations": true,
-      "deleted_declarations_have_no_retained_identifier_references": true,
-      "source_policy_scan_clear": true,
-      "no_new_named_underscore_identifiers": true,
-      "strict_project_lean_options_configured": true,
-      "all_module_setup_files_contain_correct_strict_options": true
-    }
-  },
-  "dependencies": {
-    "count": 9,
-    "all_revisions_match": true,
-    "all_sources_match": true,
-    "all_git_status_clean": true,
-    "record": "dependencies.json"
-  },
-  "kernel_rechecks": {
-    "started_at_utc": "2026-12-10T04:14:50.220768+00:00",
-    "finished_at_utc": "2026-12-10T04:17:56.008360+00:00",
+  "github_validation": {
+    "workflow": ".github/workflows/lean.yml",
+    "job": "Build and audit proof",
     "checks": [
-      {
-        "name": "01_leanchecker_main",
-        "command": [
-          "lake",
-          "env",
-          "leanchecker",
-          "--verbose",
-          "FreshGaussian.Main"
-        ],
-        "command_shell": "lake env leanchecker --verbose FreshGaussian.Main",
-        "cwd": "/workspace/scratch/cbbe5fa70b5c/gaussian_squarefree_polished",
-        "environment": {
-          "LEAN_NUM_THREADS": "1"
-        },
-        "started_at_utc": "2026-12-10T04:14:51.104624+00:00",
-        "finished_at_utc": "2026-12-10T04:14:54.892748+00:00",
-        "exit_code": 0,
-        "duration_seconds": 3.788023,
-        "stdout": "01_leanchecker_main.stdout.log",
-        "stderr": "01_leanchecker_main.stderr.log",
-        "stdout_bytes": 29,
-        "stdout_sha256": "d8b52d2027f2db9a1c9df563a64aecfeaad6956f5432d6aa8f280b59e6840ccb",
-        "stderr_bytes": 0,
-        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "module_count": 1,
-        "modules": [
-          "FreshGaussian.Main"
-        ],
-        "count_lines": []
-      },
-      {
-        "name": "02_leanchecker_project",
-        "command": [
-          "lake",
-          "env",
-          "leanchecker",
-          "--verbose",
-          "FreshGaussian"
-        ],
-        "command_shell": "lake env leanchecker --verbose FreshGaussian",
-        "cwd": "/workspace/scratch/cbbe5fa70b5c/gaussian_squarefree_polished",
-        "environment": {
-          "LEAN_NUM_THREADS": "1"
-        },
-        "started_at_utc": "2026-12-10T04:14:54.893790+00:00",
-        "finished_at_utc": "2026-12-10T04:15:29.177887+00:00",
-        "exit_code": 0,
-        "duration_seconds": 34.284037,
-        "stdout": "02_leanchecker_project.stdout.log",
-        "stderr": "02_leanchecker_project.stderr.log",
-        "stdout_bytes": 1853,
-        "stdout_sha256": "a1c2ecbedf89df965be021b9b62944987c277606c0a0c0fcc245ed35195cd9b5",
-        "stderr_bytes": 0,
-        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "module_count": 48,
-        "modules": [
-          "FreshGaussian",
-          "FreshGaussian.Specification",
-          "FreshGaussian.SieveWeights",
-          "FreshGaussian.GaussianSieveScale",
-          "FreshGaussian.GaussianSieveUpper",
-          "FreshGaussian.LatticeRegionsMultiples",
-          "FreshGaussian.GlobalEnergy",
-          "FreshGaussian.FiniteEnergy",
-          "FreshGaussian.SieveAlgebra",
-          "FreshGaussian.LatticeRegionsCells",
-          "FreshGaussian.TubeBands",
-          "FreshGaussian.SquareDirections",
-          "FreshGaussian.FiniteCover",
-          "FreshGaussian.IntegerGrids",
-          "FreshGaussian.Main",
-          "FreshGaussian.ParameterChoice",
-          "FreshGaussian.BlockCurve",
-          "FreshGaussian.BlockTubeGeometry",
-          "FreshGaussian.Representatives",
-          "FreshGaussian.LatticeRegions",
-          "FreshGaussian.GaussianSieveRectangles",
-          "FreshGaussian.TubeClosure",
-          "FreshGaussian.Curve",
-          "FreshGaussian.AngularRegions",
-          "FreshGaussian.MainAssembly",
-          "FreshGaussian.ReciprocalBudget",
-          "FreshGaussian.TreeSubset",
-          "FreshGaussian.LatticeRegionsStrips",
-          "FreshGaussian.TubeQuotientShells",
-          "FreshGaussian.PrimeCountSieve",
-          "FreshGaussian.SquareLatticeCount",
-          "FreshGaussian.TubeLocalPrimes",
-          "FreshGaussian.PrimeCounts",
-          "FreshGaussian.TubeEnergy",
-          "FreshGaussian.BoundaryCycles",
-          "FreshGaussian.TubeSummation",
-          "FreshGaussian.BlockGeometry",
-          "FreshGaussian.BlockCoordinates",
-          "FreshGaussian.BoundaryCharge",
-          "FreshGaussian.BlockCertificate",
-          "FreshGaussian.BlockWalkBounds",
-          "FreshGaussian.TubeIncidence",
-          "FreshGaussian.TubeActiveCells",
-          "FreshGaussian.GaussianSieve",
-          "FreshGaussian.Arithmetic",
-          "FreshGaussian.Graph",
-          "FreshGaussian.GaussianSieveDenominator",
-          "FreshGaussian.BlockBoundary"
-        ],
-        "count_lines": []
-      },
-      {
-        "name": "03_leanexport_main",
-        "command": [
-          "lake",
-          "env",
-          "leanexport",
-          "FreshGaussian.Main",
-          "--",
-          "FreshGaussian.exists_infinite_component",
-          "FreshGaussian.exists_infinite_connected_component",
-          "FreshGaussian.exists_unbounded_reachable"
-        ],
-        "command_shell": "lake env leanexport FreshGaussian.Main -- FreshGaussian.exists_infinite_component FreshGaussian.exists_infinite_connected_component FreshGaussian.exists_unbounded_reachable",
-        "cwd": "/workspace/scratch/cbbe5fa70b5c/gaussian_squarefree_polished",
-        "environment": {
-          "LEAN_NUM_THREADS": "1"
-        },
-        "started_at_utc": "2026-12-10T04:15:29.178718+00:00",
-        "finished_at_utc": "2026-12-10T04:15:48.038753+00:00",
-        "exit_code": 0,
-        "duration_seconds": 18.859982,
-        "stdout": "/workspace/shared/lean_fresh_tools/polished_fresh_gaussian_main.export",
-        "stderr": "03_leanexport_main.stderr.log",
-        "stdout_bytes": 354957836,
-        "stdout_sha256": "96e2974219190d975ca28caa7ee1e5b857d130d63c31067741353c0cff4fd168",
-        "stderr_bytes": 0,
-        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      {
-        "name": "04_lean4lean_export",
-        "command": [
-          "lake",
-          "env",
-          "lean4lean",
-          "--import",
-          "/workspace/shared/lean_fresh_tools/polished_fresh_gaussian_main.export"
-        ],
-        "command_shell": "lake env lean4lean --import /workspace/shared/lean_fresh_tools/polished_fresh_gaussian_main.export",
-        "cwd": "/workspace/scratch/cbbe5fa70b5c/gaussian_squarefree_polished",
-        "environment": {
-          "LEAN_NUM_THREADS": "1"
-        },
-        "started_at_utc": "2026-12-10T04:15:50.802847+00:00",
-        "finished_at_utc": "2026-12-10T04:16:57.401754+00:00",
-        "exit_code": 0,
-        "duration_seconds": 66.598473,
-        "stdout": "04_lean4lean_export.stdout.log",
-        "stderr": "04_lean4lean_export.stderr.log",
-        "stdout_bytes": 27,
-        "stdout_sha256": "609639b30d10e6d990f9689b53956bc84e3044340772589fa06bf7372a485fa7",
-        "stderr_bytes": 0,
-        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "count_lines": [
-          "checked 51014 declarations"
-        ]
-      },
-      {
-        "name": "05_paranoid_export",
-        "command": [
-          "lake",
-          "env",
-          "leanchecker-paranoid",
-          "--from-export",
-          "/workspace/shared/lean_fresh_tools/polished_fresh_gaussian_main.export"
-        ],
-        "command_shell": "lake env leanchecker-paranoid --from-export /workspace/shared/lean_fresh_tools/polished_fresh_gaussian_main.export",
-        "cwd": "/workspace/scratch/cbbe5fa70b5c/gaussian_squarefree_polished",
-        "environment": {
-          "LEAN_NUM_THREADS": "1"
-        },
-        "started_at_utc": "2026-12-10T04:16:57.405528+00:00",
-        "finished_at_utc": "2026-12-10T04:17:55.913428+00:00",
-        "exit_code": 0,
-        "duration_seconds": 58.50716,
-        "stdout": "05_paranoid_export.stdout.log",
-        "stderr": "05_paranoid_export.stderr.log",
-        "stdout_bytes": 41,
-        "stdout_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
-        "stderr_bytes": 0,
-        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "count_lines": []
-      }
+      "Source and AXLE record correspondence",
+      "Lean build with --wfail",
+      "Standard-axiom audit",
+      "Lean kernel replay"
     ],
-    "complete": true,
-    "all_passed": true,
-    "project_source_config_oleans_unchanged": true
+    "status": "Consult the Actions run for the commit being inspected."
   },
-  "export": {
-    "path": "/workspace/shared/lean_fresh_tools/polished_fresh_gaussian_main.export",
-    "bytes": 354957836,
-    "sha256": "96e2974219190d975ca28caa7ee1e5b857d130d63c31067741353c0cff4fd168",
-    "line_count": 6604863,
-    "record_kind_counts": {},
-    "requested_declaration_count": 3,
-    "requested_declarations": [
-      "FreshGaussian.exists_infinite_component",
-      "FreshGaussian.exists_infinite_connected_component",
-      "FreshGaussian.exists_unbounded_reachable"
-    ]
-  },
-  "retained_source_sha256": {
-    "FreshGaussian/AngularRegions.lean": "a4c7bbe4e7ba01d81e4a118d9e7762d436302f7a6e28046a6313d1edf34a9fdc",
-    "FreshGaussian/Arithmetic.lean": "dcc784eea2cffdd213aa91cbc0ec45cb184588f4641b674e2902243579a2b8f2",
-    "FreshGaussian/BlockBoundary.lean": "1fddf16710806b6af1db3ff4540099ff06472809a76c8628c063019454bcf33f",
-    "FreshGaussian/BlockCertificate.lean": "c4386d7a360d97460ffaa9e7c11ab0fc8536fea18a877f33c3bb10f34874e2c2",
-    "FreshGaussian/BlockCoordinates.lean": "d1951c1206e4a5b76bd3a2f35fad6d0f12a962e23be20e08b422d8d1fc322b87",
-    "FreshGaussian/BlockCurve.lean": "f5dcb75205494aa64e88fc9baaa0aa5f8b53a452bfa898f1121cb95b2c49231b",
-    "FreshGaussian/BlockGeometry.lean": "4b003c8d628fd223bd639238d0796381d73836b2574ebe7c42b854920832e513",
-    "FreshGaussian/BlockTubeGeometry.lean": "4879680b167a5b87cf22a2732f9471eaeda278b5ea9c023a450018f298dbaf19",
-    "FreshGaussian/BlockWalkBounds.lean": "7eb47e328d745443a07f43f0ba9acd40b31d6d68df7b106a4bc98425787489ec",
-    "FreshGaussian/BoundaryCharge.lean": "4bab5290336fca6a80540f44662c25de1609e3117c395b23f23cbb89fd6f9b0c",
-    "FreshGaussian/BoundaryCycles.lean": "169e38963f3e6a003538440062c0671641f2afdfcf5279a49843b75c2049ab6a",
-    "FreshGaussian/Curve.lean": "67d06f6905056a4e185f27d9df606e7b8cb0705e4f7dcfc4198bed795dac123a",
-    "FreshGaussian/FiniteCover.lean": "fa98bd57975b45261ebc02051042278e9a14fde69c22706e45ee3680c15242dd",
-    "FreshGaussian/FiniteEnergy.lean": "be269c39c403aff25a6ef4b7f6bb947dcfaf8c687d99f6a2aee778103050e82a",
-    "FreshGaussian/GaussianSieve.lean": "ddbd3dc0f45ef345f631cf44ac53f4268f7c953849357a115fee671bd093d345",
-    "FreshGaussian/GaussianSieveDenominator.lean": "388a555c17fbf6a3b00ff9d098bf5c55da46c8228c690c79870c584e8240c7ea",
-    "FreshGaussian/GaussianSieveRectangles.lean": "31cebbd6b15a24cbc580aca83bebf19c45ee4ab031fd60fe64b48d3968c17d06",
-    "FreshGaussian/GaussianSieveScale.lean": "2e6502285cd832471e6c9d6dab15dbbaade228c0fb0e47a13da7272e8b3c0dcd",
-    "FreshGaussian/GaussianSieveUpper.lean": "1d4c485b4210761e3a0e842a7b20614177cb17b6261e82b725549888faefd265",
-    "FreshGaussian/GlobalEnergy.lean": "10de4e34586b19d47b6813409b385de42a98d77614935a279e34a74f6c2c75c9",
-    "FreshGaussian/Graph.lean": "023646569911922c6040050262194d9beedfb96b5b3d606b00c4d523d947929b",
-    "FreshGaussian/IntegerGrids.lean": "44510de46cd8fccccc7ce43a0d34a13c99f89967f06b870624aff9444a844aaa",
-    "FreshGaussian/LatticeRegions.lean": "f887a0168ca5ba2b2ce20eaa9f3168230bdc3a7e02e4784a925b8885b7be12e2",
-    "FreshGaussian/LatticeRegionsCells.lean": "e2b720cc7ddf00c5022f4646e43b14396b56f65ec2936246d52cc5f15f8f2899",
-    "FreshGaussian/LatticeRegionsMultiples.lean": "ae7736c4aad3bb42ea76550a31547a64b5544037c9dc5a80b29dea0b1aa0f238",
-    "FreshGaussian/LatticeRegionsStrips.lean": "32a68292287632c07e2e017d802887f0015144eb935720a36c037d365e5b5f2c",
-    "FreshGaussian/Main.lean": "8aed0faaab0521c5f8a99e60e41d6d6c25520ec0e83abdd9f6a02fdfa3bde7f2",
-    "FreshGaussian/MainAssembly.lean": "924804f0635288b5403ab59a181d02d1bf7ea350ba951ac03c5089637d1a77a3",
-    "FreshGaussian/ParameterChoice.lean": "a5d6f41998d816064bdd60cac49a8d7823a2b3b9e0aec2e7f2cf60a1fb640e3a",
-    "FreshGaussian/PrimeCountSieve.lean": "bb6b904b3a90363a8ba4cf64e06ec62468bb12289b5a34f38f70e0f8d7c8e1e9",
-    "FreshGaussian/PrimeCounts.lean": "c8b03bc1dafd70a2156a052d8ba6c7dafea959c9c7adf360cfb9c390e6f6ade9",
-    "FreshGaussian/ReciprocalBudget.lean": "d6b7f6b0555c6586d00799bd7111e62fecdd32ca9ec2513695b3723935c8b167",
-    "FreshGaussian/Representatives.lean": "60fdb8f0acd4e8872edcd622a89efbaa7de34d13b0b2f23963985c3549f5657a",
-    "FreshGaussian/SieveAlgebra.lean": "640bf8cd32921f0ac5b2c035804107cf8f3b3a836e6abb9a8d0941a6e1010c17",
-    "FreshGaussian/SieveWeights.lean": "321af1f858be79d279c8902bed9e886ddab648ce5db4b23a72f0f1d2b2675c73",
-    "FreshGaussian/Specification.lean": "f71977a0c7ca9ac343b079f7da9b95b8f125fdf90b00e2875235d7156d162746",
-    "FreshGaussian/SquareDirections.lean": "7ae5cb80519331eea4dda0647535ff4a4bec1fc9feaf5e95a101178650c1fb07",
-    "FreshGaussian/SquareLatticeCount.lean": "b44f8310833b9bc737d7ee6c8b3db64b5c54d0ef75c14f47bef144742331538f",
-    "FreshGaussian/TreeSubset.lean": "82be723cb61970ce425812533009940231273cef47fb9b7cbe9b2a9c4d68e557",
-    "FreshGaussian/TubeActiveCells.lean": "4709a5b47d66feec9ea60e09cf3e2b1c28569172215b6afe8519d37fc3ae3c65",
-    "FreshGaussian/TubeBands.lean": "05a3d9fe923d988f355779a6b88e2ddde6ea71528611cd26108cf7b65f1abb3d",
-    "FreshGaussian/TubeClosure.lean": "052fc0997fa9251c25976a673037294a4b7b9f5bbf8289c08c5208548fdc3c72",
-    "FreshGaussian/TubeEnergy.lean": "50521964e0f3ab57d6d0e1501bbb17aa42b70da808c38e0fb6eb6ecc65b3a127",
-    "FreshGaussian/TubeIncidence.lean": "b528902cd41b6c5c45b8152ec557ef950354b8f0b1fe2f4891c9b85e9e4d10a7",
-    "FreshGaussian/TubeLocalPrimes.lean": "6a9c46f54719c9122e76fef356a074cb9fd0cc570047e03607b043eb704e5b3c",
-    "FreshGaussian/TubeQuotientShells.lean": "eee515cbbd996b21de14a2faa58c9014fc4d45bf331fafdb9abaa744c8f0065f",
-    "FreshGaussian/TubeSummation.lean": "4b4e5dfe04d1f504b925e0fbd8bbb666daa4e539d8e1f9644b362c701888b463",
-    "FreshGaussian.lean": "b9a52a26174aac5cd12675d44791eeefd0d0ce0012238602ccc806ab80c1261a"
-  },
-  "records_are_signed_certificates": false
+  "reproduction_instructions": "REPRODUCE.md"
 }
