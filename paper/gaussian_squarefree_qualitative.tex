@@ -1,0 +1,857 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Nm}{\operatorname N}
+\newcommand{\SF}{\mathcal S}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2em}
+\title{Percolation of squarefree Gaussian integers\\[4pt]
+\large A qualitative proof organized into finite lemmas}
+\author{}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the squarefree Gaussian integers have an infinite connected
+component when a sufficiently large bounded Euclidean step is allowed.
+The proof uses an elementary angular upper sieve, a finite midpoint-energy
+identity on two integer dyadic grids, and a signed crossing count for the
+boundary of a finite union of squares. These ingredients give a uniform
+linear bound for repeated prime-square incidences along a finite lattice
+walk. Large square blocks then yield the theorem. Every intermediate
+incidence assertion concerns finite sets. We specify the dependencies and
+quantifiers with a later formalization in mind.
+\end{abstract}
+
+\section{The theorem and the proof architecture}
+Identify $\Z[i]$ with $\Z^2\subset\C$, and use the Euclidean absolute
+value. A nonzero Gaussian integer $z$ is \emph{squarefree} if no square
+of a Gaussian prime divides $z$. Let $\SF$ denote this set. For an integer
+$D\ge1$, let $G_D$ be the simple graph with vertex set $\SF$ and adjacency
+\[
+z\sim_D w\quad\Longleftrightarrow\quad z\ne w\ \hbox{ and }\ |z-w|\le D.
+\]
+
+\begin{theorem}\label{thm:main}
+There is an integer $D\ge1$ such that the connected component of $1$
+in $G_D$ is infinite.
+\end{theorem}
+
+Here connectedness means existence of a finite graph path. Equivalently,
+the conclusion says that for some fixed $D$, and every $R\ge1$, there
+is a finite path in $G_D$ from $1$ to a vertex $z$ with $|z|>R$.
+The equivalence follows because bounded subsets of $\Z^2$ are finite.
+No numerical value of $D$ is pursued; the elementary constants can in
+principle be tracked.
+
+The proof partitions $\Z^2$ into square blocks of side $H$. A block is
+good when it contains a squarefree site. A finite good component at the
+root would produce a closed boundary walk of length $L\le4Hb$, next
+to $b$ distinct bad blocks. Those blocks have $bH^2$ nonsquarefree
+sites. Prime squares of norm below $16H^2$ cover at most
+$(\tfrac34+o(1))bH^2$ of them; the remaining prime squares cost only
+$O(L)=O(Hb)$. This is impossible for large $H$. The substantive uniform
+estimate is Proposition~\ref{prop:qual-tube}; the final assembly is given
+in Section~\ref{sec:completion}.
+
+\paragraph{Background and scope.}
+The algebra used below is the Euclidean arithmetic of $\Z[i]$; a standard
+published reference is Ireland--Rosen~\cite{IrelandRosen}. The upper-sieve
+calculation is the classical finite Selberg construction; see, for general
+background, Friedlander--Iwaniec~\cite{FI}. Its specific form is proved
+here. The argument requires neither a prime number theorem nor any
+classification of Gaussian primes. The last section records a mathematical
+dependency structure for a future formal proof. No formalization is claimed
+in this note.
+
+\section{Arithmetic and counting preliminaries}
+Write $\Nm z=|z|^2=x^2+y^2$ for $z=x+iy$. The norm is multiplicative.
+The units are $1,-1,i,-i$. Two nonzero Gaussian integers are associates
+if they differ by multiplication by a unit. Divisor and prime sums always
+count one term per associate class. When an argument is needed, choose
+the unique representative with argument in $[0,\pi/2)$.
+Let $\mathcal P$ be the set of these Gaussian prime classes, and put
+\[
+q_\pi=\Nm\pi=|\pi|^2,\qquad
+P(X)=\#\{\pi\in\mathcal P:q_\pi\le X\}.
+\]
+We often write $q$ for $q_\pi$ inside a prime sum. Every nonunit has
+integer norm at least two. The Euclidean division algorithm follows by
+rounding both coordinates of a complex quotient to the nearest integers:
+the remainder has norm at most half the divisor's norm. Consequently
+$\Z[i]$ is a unique factorization domain. In particular, every nonzero
+nonsquarefree $z$ has a factorization $z=\pi^2w$ with $w\ne0$, and
+\begin{equation}\label{eq:witness-cutoff}
+q_\pi=|\pi^2|\le |z|.
+\end{equation}
+Multiplication by $\pi^2$ rotates and scales $\Z^2$ by the factor $q_\pi$.
+Thus $\pi^2\Z[i]$ is a square lattice with spacing $q_\pi$ and fundamental
+area $q_\pi^2$.
+
+All constants in $A\ll B$ or $A=O(B)$ are absolute. In particular they
+are independent of block sizes, paths, angles and finite prime sets.
+Such notation in the proofs denotes a fixed constant inequality, not
+an additional asymptotic assumption.
+
+\begin{lemma}[Finite reciprocal budgets]\label{lem:budgets}
+For every finite subset $F\subset\mathcal P$,
+\begin{equation}\label{eq:density-budget}
+\sum_{\pi\in F}q_\pi^{-2}\le\frac34.
+\end{equation}
+For every real $X\ge2$,
+\begin{equation}\label{eq:crude-counts}
+P(X)\le9X,\qquad
+\sum_{q_\pi\le X}q_\pi^{-1}\le 2+\log X.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For an integer $m\ge1$, the square shell
+$\max(|x|,|y|)=m$ has $8m$ points. Every nonzero associate class
+has four distinct representatives in the same shell.
+On the first shell, excluding the four units leaves four points of
+norm two. They contribute $1/4$ to the sum of $1/(\Nm z)^2$ over
+nonunit classes. On shell $m\ge2$, the norm is at least $m^2$, so
+the contribution is at most $2/m^3$. For $m\ge2$,
+\[
+\frac1{m^3}\le
+\frac1{2(m-1)m}-\frac1{2m(m+1)}.
+\]
+Any finite sum of these terms is at most $1/4$, by telescoping.
+Prime classes form a subset of the nonunit classes. This proves
+\eqref{eq:density-budget}, using finite sums only.
+
+All points of norm at most $X$ lie in
+$[-\sqrt X,\sqrt X]^2$, which contains at most $9X$ integer points
+for $X\ge1$. This gives the first bound of \eqref{eq:crude-counts}.
+For the second, enlarge to all nonzero associate classes and group by
+shell. If $M=\lfloor\sqrt X\rfloor$, the sum is at most
+\[
+2\sum_{m=1}^M\frac1m\le2(1+\log M)\le2+\log X.
+\]
+The elementary harmonic bound also follows by comparison with the
+integral of $1/t$.
+\end{proof}
+
+\begin{lemma}[A square and a prime-square lattice]\label{lem:square-count}
+Let $B$ be the Gaussian integer sites in any translate of a half-open
+axis-parallel square of side $H>0$. Then
+\begin{equation}\label{eq:square-lattice}
+\#(B\cap\pi^2\Z[i])
+\le\frac{H^2}{q_\pi^2}+\frac{4H}{q_\pi}+4.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Centre a half-open fundamental square of the lattice $\pi^2\Z[i]$
+at each of its points in $B$. These squares have disjoint interiors
+and area $q_\pi^2$. Each is contained in the axis-parallel square
+obtained by extending the original square by $q_\pi$ in each coordinate
+direction: the distance from its centre to any point is at most
+$q_\pi/\sqrt2\le q_\pi$. Comparing the areas gives
+\[
+q_\pi^2\#(B\cap\pi^2\Z[i])\le(H+2q_\pi)^2.
+\]
+This is \eqref{eq:square-lattice}.
+\end{proof}
+
+
+\section{An elementary angular upper sieve}
+All nonzero Gaussian integers used as divisors in this section are taken
+up to multiplication by a unit. Thus a divisor sum contains one term per
+associate class, and the class of the units is denoted by $1$.
+Norm, divisibility, greatest common divisors and least common multiples
+are well-defined on these classes. Fix the representative of each prime
+with argument in $[0,\pi/2)$. A circular angular interval means an interval
+modulo $\pi/2$, and its length is between zero and $\pi/2$.
+
+\begin{lemma}[Angular upper bound]\label{lem:sector-sieve}
+There are absolute constants $C_0,T_0>0$ such that, for every $T\ge T_0$
+and every circular angular interval $A$,
+\begin{equation}\label{eq:sector-sieve}
+ \#\{\pi:T\le\operatorname N\pi<2T,\ \arg\pi\in A\}
+ \le C_0\left(\frac{|A|T}{\log T}+T^{3/4}\right).
+\end{equation}
+The count includes all Gaussian prime classes, including primes on an
+axis. No classification of the Gaussian primes is required.
+\end{lemma}
+\begin{proof}
+Let $\Omega$ be the corresponding annular sector, represented inside
+$0\le\arg z<\pi/2$. If $A$ crosses zero, it gives two sectors. In either
+case its area is $X=|A|T/2$, its boundary has length $O(\sqrt T)$, and
+its boundary has an absolutely bounded number of line and circular pieces.
+
+For every nonzero Gaussian integer $d$, fundamental-square counting gives
+\begin{equation}\label{eq:sieve-lattice-count}
+ \#(\Omega\cap d\mathbb Z[i])
+ =\frac{X}{\operatorname N d}+O(\sqrt T+1),
+\end{equation}
+uniformly in $d$ and $A$. To justify this, the lattice $d\mathbb Z[i]$
+has a square fundamental cell of side $s=|d|\ge1$. Subdivide each
+boundary piece into segments of length at most $s$. Each segment is
+contained in a disk of radius $s$ and meets at most an absolute constant
+number of fundamental cells. Therefore only
+$O(\sqrt T/s+1)$ cells can meet the boundary. All other cells contribute
+their exact area. The argument also accommodates open or closed boundary
+conventions. Dropping $s$ from the denominator gives
+\eqref{eq:sieve-lattice-count}.
+
+We give the finite upper-sieve calculation explicitly. Let $Z\ge4$, and
+let $\mathcal R_Z$ be the finite set of squarefree Gaussian classes $r$
+with $\operatorname N r\le Z$. For squarefree $r$, define
+\[
+ \mu(r)=(-1)^{\#\{\pi:\pi\mid r\}},\qquad
+ \varphi(r)=\prod_{\pi\mid r}(\operatorname N\pi-1),\qquad
+ G(Z)=\sum_{r\in\mathcal R_Z}\frac1{\varphi(r)}.
+\]
+Empty products are one. Put
+\begin{equation}\label{eq:qual-sieve-weights}
+ y_r=\frac{\mu(r)}{\varphi(r)G(Z)},\qquad
+ \lambda_d=(\operatorname N d)
+       \sum_{\substack{r\in\mathcal R_Z\\d\mid r}}\mu(r/d)y_r
+       \quad(d\in\mathcal R_Z),
+\end{equation}
+and set other weights equal to zero. Finite divisor inversion gives
+\begin{equation}\label{eq:qual-sieve-inversion}
+ \lambda_1=1,\qquad
+ \sum_{\substack{d\in\mathcal R_Z\\r\mid d}}
+       \frac{\lambda_d}{\operatorname N d}=y_r.
+\end{equation}
+For the second identity, substitute \eqref{eq:qual-sieve-weights} and
+interchange sums: the coefficient of $y_u$ is
+$\sum_{r\mid d\mid u}\mu(u/d)$, which is one for $u=r$ and zero otherwise.
+The first identity follows from $\mu(r)^2=1$ for squarefree $r$.
+
+The weights satisfy $|\lambda_d|\le1$. Indeed, set
+\[
+ G_d(V)=\sum_{\substack{b\text{ squarefree},\ (b,d)=1\\
+                         \operatorname N b\le V}}\frac1{\varphi(b)}.
+\]
+Writing $r=db$ in \eqref{eq:qual-sieve-weights} gives
+\[
+ \lambda_d=
+ \frac{\mu(d)\operatorname N d}{\varphi(d)G(Z)}
+ G_d(Z/\operatorname N d).
+\]
+The products $sb$, for $s\mid d$ and $b$ in this last sum, are distinct
+squarefree classes of norm at most $Z$. Their contributions yield
+\[
+ G(Z)\ge
+ \left(\sum_{s\mid d}\frac1{\varphi(s)}\right)
+ G_d(Z/\operatorname N d)
+ =\frac{\operatorname N d}{\varphi(d)}G_d(Z/\operatorname N d),
+\]
+which proves the assertion. Finally, for squarefree $d,e$,
+\[
+ \operatorname N\gcd(d,e)=\sum_{r\mid d,\ r\mid e}\varphi(r),
+ \qquad
+ \operatorname N[d,e]=
+ \frac{\operatorname N d\operatorname N e}{\operatorname N\gcd(d,e)}.
+\]
+The first identity is the product of $1+(\operatorname N\pi-1)$ over
+the common prime factors. Hence \eqref{eq:qual-sieve-inversion} gives
+the exact diagonalization
+\begin{equation}\label{eq:qual-sieve-quadratic}
+ \sum_{d,e\in\mathcal R_Z}
+       \frac{\lambda_d\lambda_e}{\operatorname N[d,e]}
+ =\sum_{r\in\mathcal R_Z}\varphi(r)y_r^2=\frac1{G(Z)}.
+\end{equation}
+
+We next prove the elementary lower bound $G(Z)\gg\log Z$.
+Group the finite sum over nonzero Gaussian classes of norm at most $Z$
+according to their squarefree radical. For a fixed radical $r$, its
+contribution is at most
+\[
+ \prod_{\pi\mid r}\left(\sum_{k\ge1}(\operatorname N\pi)^{-k}\right)
+ =\frac1{\varphi(r)}.
+\]
+This comparison can use finite geometric sums: all exponents in the
+original finite sum are bounded, and each such sum is bounded by
+$(\operatorname N\pi-1)^{-1}$. Thus
+\[
+ G(Z)\ge\sum_{\substack{a\ne0\,/\text{units}\\
+                         \operatorname N a\le Z}}
+                 \frac1{\operatorname N a}.
+\]
+The shell $\max(|\Re a|,|\Im a|)=m$ has $8m$ lattice points, each of
+norm at most $2m^2$. Multiplication by the four units partitions the
+shell into orbits of size four. With $R=\lfloor\sqrt{Z/2}\rfloor$,
+\begin{equation}\label{eq:qual-sieve-denominator}
+ G(Z)\ge\sum_{m=1}^R\frac1m
+ \ge\log(R+1)\ge\frac12\log(Z/2)\ge\frac14\log Z
+ \qquad(Z\ge4).
+\end{equation}
+
+If $Z<T$, every prime in $\Omega$ has no nonunit divisor in
+$\mathcal R_Z$. Therefore its contribution to
+$\bigl(\sum_{d\mid z}\lambda_d\bigr)^2$ is one, whereas that square is
+nonnegative at every other lattice point. Summing this majorant and
+using \eqref{eq:sieve-lattice-count} and
+\eqref{eq:qual-sieve-quadratic}, we obtain
+\[
+ \#\{\text{primes in }\Omega\}
+ \le\frac{X}{G(Z)}+O\bigl((\#\mathcal R_Z)^2(\sqrt T+1)\bigr).
+\]
+The containing integer square gives $\#\mathcal R_Z\ll Z$. Take
+$Z=T^{1/8}$, enlarging $T_0$ so that $Z\ge4$. Then
+$Z^2\sqrt T=T^{3/4}$, and \eqref{eq:qual-sieve-denominator} supplies
+the main term in \eqref{eq:sector-sieve}. A zero-length angular interval
+follows by enlargement and taking the infimum of the resulting bounds.
+\end{proof}
+
+
+\begin{lemma}[Prime counts]\label{lem:qual-prime-sums}
+There is an absolute constant $C_P$ such that, for all real $X,T\ge2$,
+\begin{equation}\label{eq:qual-prime-sums}
+P(X)\le C_P X/\log X,\qquad
+\#\{\pi:T\le q_\pi<2T\}\le C_P T/\log T.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The full angular circle in Lemma~\ref{lem:sector-sieve} gives the band
+bound for large $T$, since $\log T\le4T^{1/4}$ absorbs its error term.
+Enlarge the constant for bounded $T\ge2$, using $P(2T)\le18T$.
+For an integer $j\ge4$, the primes below $2^{\lfloor j/2\rfloor}$
+number $O(2^{j/2})$. In every remaining band $[2^s,2^{s+1})$ the count
+is $O(2^s/s)$, with $s\ge j/3$. Therefore
+\[
+P(2^j)\ll2^{j/2}+\frac1j\sum_{s=\lfloor j/2\rfloor}^{j}2^s
+\ll2^j/j.
+\]
+Taking the next dyadic endpoint proves the bound for every $X\ge2$.
+\end{proof}
+
+
+\section{Finite interpolation energy}
+A \emph{unit-mesh polygonal curve} is specified by a finite sequence
+$v_0,\ldots,v_N\in\C$, where $N\ge1$ is an integer and
+$|v_{k+1}-v_k|\le1$ for $0\le k<N$. Define $f:\R\to\C$ by linear
+interpolation on each $[k,k+1]$, by $f(t)=v_0$ for $t\le0$, and by
+$f(t)=v_N$ for $t\ge N$. The triangle inequality shows that $f$ is
+$1$-Lipschitz. Every maximum below is a maximum of a finite set.
+
+For $j\in\{0,1\}$ and $n\ge0$, put
+\[
+ a_{n,j}=j\frac{(-2)^n-1}{3},\qquad
+ \mathcal D_j(n)=
+ \{[a_{n,j}+m2^n,a_{n,j}+(m+1)2^n]:m\in\mathbb Z\}.
+\]
+The integer $a_{n,j}$ is well-defined because $(-2)^n\equiv1\pmod3$.
+These are two nested interval grids: the difference
+$a_{n+1,j}-a_{n,j}=-j(-2)^n$ is a multiple of $2^n$.
+All grid endpoints are integers, and both grids at level zero
+are the unit grid. Write $\mathcal D_j=\bigcup_{n\ge0}\mathcal D_j(n)$.
+An interval at level $n+1$ is the union of its two children at level $n$.
+
+For $I=[a,b]\in\mathcal D_j$, write $|I|=b-a$ and define
+\[
+\ell_I(t)=\frac{b-t}{b-a}f(a)+\frac{t-a}{b-a}f(b).
+\]
+Put
+\[
+ E_I=\max_{t\in I\cap\mathbb Z}|f(t)-\ell_I(t)|,
+ \qquad \beta_I=E_I/|I|.
+\]
+Because $f-\ell_I$ is affine on each unit interval and the norm is convex,
+$E_I$ is also the maximum deviation over all real $t\in I$.
+
+\begin{lemma}[Finite interpolation energy]\label{lem:finite-energy}
+For each $j$ and every finite family $\mathcal F\subset\mathcal D_j$,
+\[
+ \sum_{I\in\mathcal F}\beta_I^2|I|\le4N.
+\]
+\end{lemma}
+\begin{proof}
+For a grid interval $H=[a,b]$ of length at least two, define its midpoint
+defect $d_H=f((a+b)/2)-(f(a)+f(b))/2$. Let
+\[
+ A_n=\sum_{\substack{I=[a,b]\in\mathcal D_j(n)\\I\cap[0,N]\ne\varnothing}}
+                \frac{|f(b)-f(a)|^2}{|I|}.
+\]
+This is a finite sum; all omitted terms vanish. The parallelogram
+identity gives
+\[
+ A_n-A_{n+1}
+ =4\sum_{H\in\mathcal D_j(n+1)}\frac{|d_H|^2}{|H|}.
+\]
+Since $A_0=\sum_{k=0}^{N-1}|f(k+1)-f(k)|^2\le N$ and $A_n\ge0$,
+telescoping proves, on any finite collection of positive grid levels,
+\[
+ \sum_H\frac{|d_H|^2}{|H|}\le N/4.                 \tag{E1}
+\]
+
+Let $\psi_H$ be the tent function supported on $H$, linear on its halves,
+zero at its endpoints, and one at its midpoint. Repeated midpoint
+interpolation gives the finite identity
+\[
+ f(t)-\ell_I(t)=\sum_{\substack{H\in\mathcal D_j,\ H\subseteq I\\|H|\ge2}}d_H\psi_H(t).
+\]
+There is no limiting assertion: refinement terminates at the unit mesh,
+where the interpolation agrees with $f$. Choose a maximizing integer
+$t_I$ in the definition of $E_I$. If $H$ is $r$ levels below $I$, then
+$\sqrt{|H|/|I|}=2^{-r/2}\le(3/4)^r$. Hence, with
+$y_H=|d_H|/\sqrt{|H|}$,
+\[
+ \frac{E_I}{\sqrt{|I|}}
+ \le\sum_H c_{I,H}y_H,
+ \qquad c_{I,H}=(3/4)^r\psi_H(t_I)
+ \quad(H\subseteq I).
+\]
+At each depth at most one tent is positive at $t_I$, so each row sum of
+$c$ is at most $\sum_{r\ge0}(3/4)^r=4$. For a fixed $H$, there is at
+most one ancestor at each depth; therefore each column sum is also at
+most four. Weighted Cauchy--Schwarz, followed by (E1), yields
+\[
+ \sum_I\frac{E_I^2}{|I|}
+ \le4\sum_{I,H}c_{I,H}y_H^2
+ \le16\sum_Hy_H^2\le4N.
+\]
+All sums can be restricted to finitely many intervals and their finite
+descendant trees. Thus the proof uses only finite sums and the
+parallelogram identity.
+\end{proof}
+
+\begin{lemma}[A deterministic two-grid covering rule]\label{lem:two-grid-capture}
+Let $d\ge2$ and choose $n$ with $8d\le2^n<16d$. Every closed interval
+of length $d$ is strictly contained in a member of at least one of the
+two grids $\mathcal D_j(n)$.
+\end{lemma}
+\begin{proof}
+Put $\ell=2^n\ge16$. The first grid has endpoint residue zero modulo
+$\ell$. The second has residue $(\ell-1)/3$ when $n$ is even and
+$(2\ell-1)/3$ when $n$ is odd. In both cases its residue lies in
+$[\ell/4,3\ell/4]$. Thus the union of the two endpoint sets has minimum
+separation at least $\ell/4$. Since $d\le\ell/8$, the given closed
+interval meets at most one endpoint in that union. At least one grid
+therefore has no endpoint in the interval and strictly contains it in
+one cell.
+\end{proof}
+
+\section{A uniform large-prime tube bound}
+Use the prime representatives and norms of the preceding sections.
+The only prime input in the following proof is
+Lemma~\ref{lem:sector-sieve}, together with its band consequence
+\eqref{eq:qual-prime-sums}.
+
+\begin{proposition}[Finite tube incidence bound]\label{prop:qual-tube}
+There are absolute constants $C,J_0$ with the following property.
+Let $J\ge J_0$ be an integer, $Q=2^J$, $0\le W\le\sqrt Q/4$, and let
+$f$ be a unit-mesh polygonal curve as above. Define the tube by
+\[
+ \operatorname{Tube}_W(f)=
+ \{z\in\mathbb C:\exists t\in[0,N],\ |z-f(t)|\le W\}.
+\]
+Let $F$ be a finite set of Gaussian prime classes with $q\ge Q$.
+For each $\pi\in F$, let $X_\pi$ be any finite subset of
+$\pi^2\mathbb Z[i]\cap\operatorname{Tube}_W(f)$. Then
+\[
+ \sum_{\pi\in F}(|X_\pi|-1)_+\le CN.
+\]
+Here $(k-1)_+=\max\{k-1,0\}$ for a nonnegative integer $k$.
+\end{proposition}
+\begin{proof}
+Increase $J_0$ so that $J_0\ge4$ and $2^{J_0}\ge T_0$.
+For each point of each $X_\pi$ choose a witnessing time in $[0,N]$,
+and order the times for each prime separately. Distinct points in one
+prime-square lattice are separated by at least $q$, so consecutive times have gap
+\[
+ d\ge q-2W\ge q/2.
+\]
+For a nonempty $X_\pi$ their number is $|X_\pi|-1$; an empty set contributes zero.
+All these gaps form a finite family. For one prime their interiors are
+disjoint, and their total length is at most $N$. If there are no gaps,
+the assertion is immediate; assume otherwise.
+
+Assign each gap to the smallest $n$ with $8d\le2^n$; then
+$8d\le2^n<16d$. Use Lemma~\ref{lem:two-grid-capture}, choosing the
+first admissible grid, to assign it to one interval $I$ strictly
+containing it. Thus
+\[
+ 2^n\ge4q\ge4Q,\qquad 2^n<16N.
+\]
+At most sixteen gaps for one prime are assigned to the same $I$, since
+each has length greater than $|I|/16$. Call a cell active if a gap was
+assigned to it. At level $n$ there are at most $N/2^n+2$ active cells in
+each of the two grids.
+
+Fix an active $I$, write $\ell=|I|=2^n$, and set
+\[
+ e_I=\beta_I+W/\ell.
+\]
+For a prime band $T=2^s\le q<2T$, $s\ge J$, put $K=\ell/T$.
+If $z,z'$ correspond to a gap assigned to $I$, then
+$z-z'=\pi^2w$ for a nonzero Gaussian integer $w$. Since
+$d\le\ell/8$ and $2W\le\ell/8$,
+\[
+ |w|\le\frac{d+2W}{q}\le K.
+\]
+Both points lie within distance $\ell e_I$ of the line through the
+endpoint interpolation of $I$. If that line has angle $\theta_I$, then
+\[
+ \left|\sin(2\arg\pi+\arg w-\theta_I)\right|
+ \le\frac{2e_IK}{|w|}.
+\]
+If the endpoint interpolation is constant, choose any line through it.
+Modulo $\pi/2$, the allowed prime arguments therefore lie in a circular
+interval of length at most
+\[
+ \arcsin\min\{1,2e_IK/|w|\}\le\pi e_IK/|w|.
+\]
+For zero angular width, apply \eqref{eq:sector-sieve} by enlargement
+and then take the infimum of the resulting bounds.
+
+If the band contributes any gap, then $K\ge1$; otherwise its local
+count is zero. The elementary shell bounds
+\[
+ \#\{w:0<|w|\le K\}\le8K^2,\qquad
+ \sum_{0<|w|\le K}\frac1{|w|}\le8K
+ \quad(K\ge1)
+\]
+follow by grouping points by $\max(|\Re w|,|\Im w|)$: shell $r$ has
+$8r$ points and $|w|\ge r$. Using the sector bound for every possible
+$w$ and the bound sixteen on gaps per prime and cell, the local gap
+count is at most
+\[
+ C\left(\frac{e_ITK^2}{s}+K^2T^{3/4}\right).
+\]
+The band bound alternatively gives $CT/s$. Consequently the local count
+is at most
+\begin{equation}\label{eq:qual-local-min}
+ C\min\left\{\frac{T}{s},\frac{e_ITK^2}{s}\right\}
+       +CK^2T^{3/4}.
+\end{equation}
+
+On bands with $s\ge9n/10$, the main term is bounded by
+\[
+ \frac{C\ell}{n}\min\{2^{s-n},e_I2^{n-s}\}.
+\]
+The elementary geometric-sum inequality
+\[
+ \sum_{s\in\mathbb Z}\min\{2^{s-n},e2^{n-s}\}\le4\sqrt e
+ \qquad(e\ge0)
+\]
+follows by splitting at the point where the two terms cross. The sieve
+error in these high bands sums to
+\[
+ C\ell^2\sum_{s\ge9n/10}2^{-5s/4}
+ \le C\ell2^{-n/8}.
+\]
+On the remaining bands $J\le s<9n/10$, use the band bound alone; its
+sum is at most $C\ell J^{-1}2^{-n/10}$. Thus the total assigned gaps
+in $I$ are bounded by
+\begin{equation}\label{eq:qual-local-final}
+ \frac{C\ell\sqrt{e_I}}n
+ +C\ell2^{-n/8}+C\ell J^{-1}2^{-n/10}.
+\end{equation}
+
+All remaining sums run over the finite family of active labelled cells
+$(j,I)$. Let $n_*$ be its largest level.
+Lemma~\ref{lem:finite-energy}, applied to both grids, gives
+$\sum_I\ell\beta_I^2\le8N$. Since $W^2\le Q$ and $N\ge1$,
+\[
+ W^2\sum_I\ell^{-1}
+ \le2W^2\sum_{n=J}^{n_*}(N2^{-2n}+2\cdot2^{-n})
+ \le(8/3)N/Q+8\le12N.
+\]
+It follows that
+\[
+ \sum_I\ell e_I^2\le40N.
+\]
+Also, using $2^n<16N$ and the active-cell count,
+\[
+ \sum_I\frac{\ell}{n^{4/3}}
+ \le2N\sum_{n=1}^{n_*}n^{-4/3}
+      +\frac4{J^{4/3}}\sum_{2^n<16N}2^n
+ \le CN.
+\]
+Here $\sum_{n=1}^{n_*}n^{-4/3}\le5$: group the indices into
+$2^r\le n<2^{r+1}$ and bound each group by
+$2^{-r/3}\le(4/5)^r$.
+Young's inequality with conjugate exponents $4$ and $4/3$ gives
+\[
+ \frac{\sqrt e}{n}\le\frac{e^2}{4}+\frac{3}{4n^{4/3}}.
+\]
+Consequently the preceding two bounds imply
+\[
+ \sum_I\frac{\ell\sqrt{e_I}}n\le CN.
+\]
+At each level the total active length is at most $66N$, since
+$\ell<16N$. Hence the two errors in
+\eqref{eq:qual-local-final} sum to at most
+$CN(2^{-J/8}+J^{-1}2^{-J/10})$, which is bounded by
+$CN$. Every gap was assigned exactly once,
+so summing the local bounds proves the proposition.
+\end{proof}
+
+\section{Finite boundaries of square blocks}
+
+Fix an even integer $H\ge4$. For $a=(a_1,a_2)\in\Z^2$, let
+\[
+ R_a=Ha+[-H/2,H/2]^2,\qquad
+ B_a=\bigl(Ha+[-H/2,H/2)^2\bigr)\cap\Z^2.
+\]
+Thus the sets $B_a$ partition $\Z^2$, each has $H^2$ sites, and
+$0,1\in B_0$. The closed squares $R_a$ have disjoint interiors.
+Call a block good if it contains a squarefree Gaussian integer.
+The good-block graph joins good indices whose difference is one of
+$\pm(1,0),\pm(0,1)$.
+The root block is good because $1$ is squarefree.
+
+\begin{lemma}[Finite boundary certificate]\label{lem:discrete-boundary}
+Suppose the component of the good-block graph containing $0$ is finite.
+Then there are a closed polygonal edge walk $E=f([0,L])$, of length $L$,
+parametrized at unit speed, and
+a nonempty finite set $F$ of bad block indices such that, writing
+$b=|F|$ and $U=\bigcup_{a\in F}B_a$,
+\[
+ |U|=bH^2,\qquad 4H\le L\le4Hb,\qquad U\subset\operatorname{Tube}_H(f),
+ \qquad 0\notin U,
+\]
+and every $z\in U$ satisfies
+\[
+ |z|\le L/2+H\le L.
+\]
+The walk uses distinct square-grid edges, each of length $H$. Its vertices
+are integer points, so it is a unit-mesh polygonal curve with integer
+duration $L$.
+Every point of $U$ is nonsquarefree.
+\end{lemma}
+
+\begin{proof}
+Let $A\subset\Z^2$ be the finite component of good block indices
+containing $0$. Orient each boundary of $R_a$, $a\in A$,
+counterclockwise. Cancel pairs of oppositely oriented common sides.
+Let $\mathcal E$ be the remaining directed edges. Every remaining
+edge has one square $R_a$ with $a\in A$ on its left and one square
+$R_c$ with $c\notin A$ on its right. The right-hand block is bad:
+if it were good, its edge adjacency to $a$ would put $c$ in $A$.
+
+At each grid vertex, the number of incoming edges in $\mathcal E$
+equals the number of outgoing edges. This equality holds for each
+oriented square boundary and is preserved by cancellation. A finite
+balanced directed graph decomposes into edge-disjoint directed cycles.
+Indeed, follow directed edges until a vertex repeats, remove the
+resulting directed cycle, and continue by induction on the number
+of edges. At every deletion the graph stays balanced.
+
+We now select a cycle by an integer crossing count. All grid vertices
+have coordinates in $H(\Z+1/2)^2$, so no vertex lies on either axis.
+For an oriented vertical edge $e$ crossing the horizontal axis,
+give it charge $+1$ when it points upward and $-1$ when it points
+downward; otherwise give it charge zero. Let $q_+(e)$ be this charge
+if the edge has positive horizontal coordinate, and zero otherwise.
+Horizontal edges have charge zero. The sum of $q_+$ around the
+counterclockwise boundary of $R_a$ equals $1$ if $a=0$ and equals
+$0$ otherwise: only squares in row $a_2=0$ meet the axis, and in
+that row the two vertical sides cancel unless $a_1=0$.
+Internal cancellations preserve the charge sum. Consequently
+\[
+ \sum_{e\in\mathcal E}q_+(e)=1.
+\]
+Some directed cycle $C$ in the decomposition therefore has nonzero
+positive-half-axis charge. Let $p$ be its number of edges and put
+$L=pH$. Subdivide every axis-parallel side into $H$ unit steps, and
+linearly interpolate these steps at integer times to obtain
+$f:[0,L]\to\C$. Extend $f$ constantly outside $[0,L]$. This is a
+unit-mesh polygonal curve of duration $L$, with trace $E$.
+
+For any closed directed walk, the total charge over the whole
+horizontal axis is zero. Indeed, the charge of each edge equals
+the change along it of the indicator that its endpoint has positive
+vertical coordinate, so the sum telescopes. The nonzero charge of
+$C$ on the positive half-axis therefore forces a crossing on each
+half-axis. Thus its vertex coordinates have both signs in each
+coordinate. In particular, zero belongs to its axis-parallel
+bounding rectangle.
+
+Let $p_x$ and $p_y$ count its horizontal and vertical edges.
+Closedness implies that its horizontal coordinate range is at most
+$p_xH/2$, and its vertical coordinate range at most $p_yH/2$:
+traversing a closed walk requires at least twice the range in total
+coordinate variation. Because zero lies between the extremes, every
+$x=(x_1,x_2)\in E$ satisfies
+\[
+ |x|\le |x_1|+|x_2|
+ \le (p_x+p_y)H/2=L/2.
+\]
+This uses only coordinate variation of a finite edge walk, not the
+Jordan curve theorem or analytic winding number. A nonzero crossing
+cycle contains both horizontal and vertical edges in both directions,
+so $p\ge4$.
+
+Let $F$ be the set of right-hand block indices of the edges of $C$.
+Every block in $F$ is bad. Each has at most four sides, whereas the
+edges of $C$ are distinct; hence $p\le4b$. Each point of a closed
+square lies within distance $H$ of any of its sides. Therefore each
+$B_a$, $a\in F$, lies in the $H$-neighbourhood of its associated
+edge, proving $U\subset\operatorname{Tube}_H(f)$. The blocks are disjoint and each has
+$H^2$ sites, giving $|U|=bH^2$. Zero is assigned to $B_0$, which is
+good, so $0\notin U$. Every site of $U$ is consequently nonzero and
+nonsquarefree. Finally, the tube inclusion and the radius bound give
+$|z|\le L/2+H\le3L/4\le L$, since $L\ge4H$.
+\end{proof}
+
+\begin{lemma}[From blocks to the squarefree graph]\label{lem:block-lift}
+An infinite component of the good-block graph containing $0$ gives an infinite
+component containing $1$ in the squarefree distance graph with $D=3H$.
+\end{lemma}
+\begin{proof}
+The distance between any two sites in one block is at most $\sqrt2H$.
+The distance between any two sites in edge-adjacent blocks is at most
+$\sqrt5H<3H$. Thus all squarefree sites in the blocks of the component
+belong to one distance-$3H$ component, containing $1$. There are
+infinitely many disjoint good blocks, each containing a squarefree
+site, so this component is infinite.
+\end{proof}
+
+
+
+\section{The small-prime cover and completion}\label{sec:completion}
+We now choose the block size once and for all. This section contains the
+only parameter selection in the proof.
+
+\begin{lemma}[Small-prime cover of one block]\label{lem:small-cover}
+For an even integer $H\ge4$, put $Q=16H^2$. Every block $B_a$ has at
+most
+\begin{equation}\label{eq:head-budget}
+A(H):=\frac34H^2+4H(2+\log Q)+4P(Q)
+\end{equation}
+sites divisible by $\pi^2$ for some $q_\pi<Q$. Moreover
+\begin{equation}\label{eq:head-limit}
+\frac{A(H)}{H^2}\le\frac34+\varepsilon(H),
+\qquad\varepsilon(H)\longrightarrow0\quad(H\longrightarrow\infty).
+\end{equation}
+All these assertions are uniform in the block index $a$.
+\end{lemma}
+\begin{proof}
+Apply the finite union bound, Lemma~\ref{lem:square-count}, and
+Lemma~\ref{lem:budgets} to the finite set of prime classes of norm
+below $Q$. This gives \eqref{eq:head-budget}. By
+Lemma~\ref{lem:qual-prime-sums}, we may take
+\[
+\varepsilon(H)=\frac{4(2+\log(16H^2))}{H}
+              +\frac{64C_P}{\log(16H^2)}.
+\]
+Both terms tend to zero. This proves \eqref{eq:head-limit}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $C_T,J_0$ be constants for Proposition~\ref{prop:qual-tube}.
+Choose $k$ sufficiently large that $H=2^k\ge4$, $J=2k+4\ge J_0$,
+and
+\begin{equation}\label{eq:parameter-choice}
+A(H)+4(C_T+9)H<H^2.
+\end{equation}
+This is possible by \eqref{eq:head-limit}. Notice that
+$Q=16H^2=2^J$ and $H=\sqrt Q/4$.
+
+Suppose the root good-block component is finite. Apply
+Lemma~\ref{lem:discrete-boundary} to obtain its boundary walk $f$,
+of integer duration $L$, and the union $U$ of $b\ge1$ distinct bad
+blocks. Every site of $U$ is nonzero and nonsquarefree, and
+\begin{equation}\label{eq:final-geometry}
+|U|=bH^2,\qquad U\subset\operatorname{Tube}_H(f),\qquad
+|z|\le L\ (z\in U),\qquad L\le4Hb.
+\end{equation}
+Every site therefore has a prime-square witness with $q_\pi\le L$,
+by \eqref{eq:witness-cutoff}.
+
+Witnesses with $q_\pi<Q$ cover at most $bA(H)$ sites by
+Lemma~\ref{lem:small-cover}. For the other witnesses, set
+\[
+F=\{\pi\in\mathcal P:Q\le q_\pi\le L\},\qquad
+X_\pi=U\cap\pi^2\Z[i].
+\]
+These are finite sets. The tube proposition and the elementary bound
+$P(L)\le9L$ give
+\begin{align*}
+\#\{z\in U:\pi^2\mid z\text{ for some }\pi\in F\}
+&\le\sum_{\pi\in F}|X_\pi|\\
+&\le |F|+\sum_{\pi\in F}(|X_\pi|-1)_+\\
+&\le P(L)+C_TL\le(9+C_T)L.
+\end{align*}
+This also covers the case $F=\varnothing$. Combining the two witness
+ranges and \eqref{eq:final-geometry}, we obtain
+\[
+bH^2\le bA(H)+(9+C_T)L
+\le b\bigl(A(H)+4(9+C_T)H\bigr)<bH^2,
+\]
+a contradiction.
+
+The root good-block component is consequently infinite.
+Lemma~\ref{lem:block-lift} now gives an infinite component containing
+$1$ in $G_{3H}$. Thus the integer $D=3H$ proves the theorem.
+\end{proof}
+
+\appendix
+\section{Dependencies and a finite formulation for formalization}
+The theorem can be formalized first in its finite-path formulation:
+\[
+\exists D\in\mathbb N_{\ge1}\quad
+\forall R\in\mathbb N\quad
+\exists z\in\SF:\quad |z|>R\ \hbox{ and there is a finite }G_D
+\hbox{-path from }1\hbox{ to }z.
+\]
+This statement is equivalent to Theorem~\ref{thm:main}. An infinite
+simple walk is a separate consequence of local finiteness and the
+infinite-branch lemma; it is not needed in the proof above.
+
+The modules below give mathematical interfaces. Sieve and tube constants
+are quantified once, before all their input objects.
+\begin{center}\small
+\begin{tabular}{@{}p{.22\linewidth}p{.71\linewidth}@{}}\toprule
+Module & Output needed by the next steps\\\midrule
+Gaussian arithmetic & Norm multiplicativity, unique factorization,
+four units, and the witness bound \eqref{eq:witness-cutoff}.\\[3pt]
+Finite lattice counts & Lemmas~\ref{lem:budgets} and
+\ref{lem:square-count}, uniformly over finite prime sets and translated
+squares.\\[3pt]
+Angular upper sieve & One pair $C_0,T_0$ valid for every angular interval;
+Lemma~\ref{lem:qual-prime-sums}. The divisor identities are finite.\\[3pt]
+Integer dyadic grids & Explicit integer offsets, nesting, and the
+two-grid capture rule of Lemma~\ref{lem:two-grid-capture}.\\[3pt]
+Finite interpolation & The exact midpoint identity and the $4N$ energy
+bound of Lemma~\ref{lem:finite-energy}. Refinement stops at length one.\\[3pt]
+Finite tube incidences & A single $C_T,J_0$ valid for every path,
+admissible width, finite prime set, and family of finite sets $X_\pi$.\\[3pt]
+Finite block boundary & A balanced directed edge set, an additive integer
+crossing count, and the output of Lemma~\ref{lem:discrete-boundary}.\\[3pt]
+Parameter choice & One sufficiently large $k$, followed by the finite
+covering contradiction and Lemma~\ref{lem:block-lift}.\\\bottomrule
+\end{tabular}
+\end{center}
+
+The tube uses witnessing times, interpolation stops at the unit mesh,
+and the boundary charge is an integer edge sum. All geometric-series
+estimates can be read as bounds for finite partial sums.
+
+The numerical-series bound can itself be finite: for every integer
+$M\ge1$, group $1\le n\le M$ into $2^r\le n<2^{r+1}$.
+Each group contributes at most $2^{-r/3}\le(4/5)^r$, so
+$\sum_{n=1}^M n^{-4/3}\le5$ by a finite geometric-sum bound.
+The parameter choice along $H=2^k$ may likewise avoid general limit
+theory: for $k\ge4$, the binomial theorem gives
+$2^k\ge\binom{k}{3}\ge k^3/24$, which bounds $k/2^k$ by $24/k^2$.
+Thus the only final largeness choices reduce to elementary inequalities
+in integers and fixed real constants.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{IrelandRosen}
+K.~Ireland and M.~Rosen,
+\emph{A Classical Introduction to Modern Number Theory}, second edition,
+Graduate Texts in Mathematics \textbf{84}, Springer, 1990.
+\href{https://doi.org/10.1007/978-1-4757-2103-4}{doi:10.1007/978-1-4757-2103-4}.
+\bibitem{FI}
+J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro},
+American Mathematical Society Colloquium Publications \textbf{57},
+American Mathematical Society, Providence, RI, 2010.
+\end{thebibliography}
+\end{document}
