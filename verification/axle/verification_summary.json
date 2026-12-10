@@ -1,0 +1,50 @@
+{
+  "verification_service": "AXLE / Axiom Lean Engine",
+  "verification_tool": "verify_proof",
+  "okay": true,
+  "request_id": "0b6dae25-ade7-4b57-862f-5a26f9a03aa1",
+  "environment": "lean-4.37.0-rc1",
+  "completed_at_utc": "2026-12-10T12:26:30.905514+00:00",
+  "cached_response": false,
+  "main_theorems": [
+    "FreshGaussian.exists_infinite_component",
+    "FreshGaussian.exists_infinite_connected_component",
+    "FreshGaussian.exists_unbounded_reachable"
+  ],
+  "formal_statement_additional_elementary_theorem": "FreshGaussian.isSquarefreeSite_one",
+  "failed_declarations": [],
+  "compiler_errors": [],
+  "compiler_warnings": [],
+  "verification_errors": [],
+  "verification_warnings": [],
+  "permitted_sorries": [],
+  "allow_statement_axioms": false,
+  "allow_bv_decide": false,
+  "proof_source_modules": 47,
+  "source_files_including_root": 48,
+  "original_archive_sha256": "e38239a80008c69212c6d44be15d9c0974f23b2c1187b64bc2c0e7948afa14a3",
+  "candidate_sha256": "b750703249652502d68e218d14642e6a082d80aff74c4f8b72717a9442b88fb9",
+  "processed_candidate_sha256": "09f11735bab6173005569512d8d03817bd27736cbc56243eaadd4bd58b576f11",
+  "statement_sha256": "caf5a3e89d2b4f0e96224a707d8ad22bebd3493e0bf53ad48edad58e1751d4d4",
+  "response_sha256": "bfdcb949117ad6cf0c664e373a48bc8c7615676c16ebaa970c34c9af1e532200",
+  "candidate_strict_options": {
+    "warningAsError": true,
+    "linter.unusedVariables.analyzeTactics": true,
+    "maxRecDepth": 2000
+  },
+  "request_global_options": {
+    "maxRecDepth": 2000,
+    "maxHeartbeats": 2000000
+  },
+  "mathlib_contribution_style_audit": false,
+  "source_transformations": [
+    "Topologically concatenate all 47 proof modules and root",
+    "Replace all module imports by cached import Mathlib",
+    "Wrap each original file body in a named section to restore file-local scope",
+    "Trim trailing whitespace on each source line; otherwise retain bodies verbatim"
+  ],
+  "processed_content_difference": "AXLE added one final newline; all other text is identical.",
+  "modular_mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "remote_mathlib_revision": "Not exposed by the AXLE environment response; executor metadata retained in response.json.",
+  "human_report_author": "Codex; report summarizes the retained AXLE API response"
+}

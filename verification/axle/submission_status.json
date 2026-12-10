@@ -1,0 +1,51 @@
+{
+  "url": "https://axle.axiommath.ai/api/v1/verify_proof",
+  "started_at_utc": "2026-12-10T12:24:54.180016+00:00",
+  "request_sha256": "015cc7143d2325f995de8cf386291e25b6edf2769bc9b73efe945842ebcc9276",
+  "candidate_sha256": "b750703249652502d68e218d14642e6a082d80aff74c4f8b72717a9442b88fb9",
+  "statement_sha256": "caf5a3e89d2b4f0e96224a707d8ad22bebd3493e0bf53ad48edad58e1751d4d4",
+  "candidate_source_modules": 47,
+  "requested_theorems": [
+    "FreshGaussian.exists_infinite_component",
+    "FreshGaussian.exists_infinite_connected_component",
+    "FreshGaussian.exists_unbounded_reachable"
+  ],
+  "http_status": 200,
+  "completed_at_utc": "2026-12-10T12:26:30.905514+00:00",
+  "elapsed_seconds": 96.724,
+  "response_sha256": "bfdcb949117ad6cf0c664e373a48bc8c7615676c16ebaa970c34c9af1e532200",
+  "okay": true,
+  "failed_declarations": [],
+  "lean_messages": {
+    "errors": [],
+    "infos": [],
+    "warnings": []
+  },
+  "tool_messages": {
+    "errors": [],
+    "infos": [],
+    "warnings": []
+  },
+  "info": {
+    "request_id": "0b6dae25-ade7-4b57-862f-5a26f9a03aa1",
+    "environment": "lean-4.37.0-rc1",
+    "total_request_time_ms": 89377,
+    "queue_time_ms": 4,
+    "execution_time_ms": 89373,
+    "cached_response": false,
+    "_executor_commit_sha": "2b46c58b63817521af3df0053230341cdb549958",
+    "_executor_docker_image_id": "sha256:31c1fe26e15c5ae670bbce162ae3d54cbe198fcfdca53626b8944ff5fbcae8e4",
+    "_executor_artifact_sha256": "7dc01fe59ca4bd16f427fda44edc14fdd5637ab2d1a0793398a6bbe65551a185",
+    "environment_wait_time_us": 46258,
+    "environment_total_time_us": 89230462,
+    "environment_pool_size": 64,
+    "_predicted_warmness": "warm",
+    "_actual_env_warm_state": "warm"
+  },
+  "timings": {
+    "candidate_ms": 82746,
+    "declarations_ms": 1312,
+    "formal_statement_ms": 4829,
+    "total_ms": 89051
+  }
+}
