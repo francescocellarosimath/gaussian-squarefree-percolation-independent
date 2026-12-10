@@ -1,0 +1,33 @@
+{
+  "repository_name": "gaussian-squarefree-percolation-independent",
+  "suggested_url": "https://github.com/francescocellarosimath/gaussian-squarefree-percolation-independent",
+  "related_earlier_repository": "https://github.com/francescocellarosimath/gaussian-squarefree-percolation",
+  "prepared_at_utc": "2026-12-10T12:47:20.495609+00:00",
+  "proof_modules": 47,
+  "lean_source_files_including_root": 48,
+  "all_lean_source_files_unchanged": true,
+  "all_three_pinned_build_files_unchanged": true,
+  "all_original_axle_evidence_files_unchanged": true,
+  "raw_local_verification_files_archived": 38,
+  "archiving_reason": "Keep the complete publication under the GitHub web uploader 100-file batch limit.",
+  "publication_changes": [
+    "New public README, upload guide and verification layout documentation",
+    "Rename workflow to Lean verification and enable official kernel replay",
+    "Add source and AXLE record correspondence check",
+    "Invoke audit.sh through bash to support browser-upload file permissions",
+    "Use the same Apache-2.0 license text as the earlier repository",
+    "Archive raw local logs without changing their bytes"
+  ],
+  "license": "Apache-2.0",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "workflow": ".github/workflows/lean.yml",
+  "github_actions_run_already_performed": false,
+  "repository_already_created_or_uploaded": false,
+  "axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axle_request_id": "0b6dae25-ade7-4b57-862f-5a26f9a03aa1",
+  "publication_integrity_check": "python3 scripts/check_verification.py"
+}
