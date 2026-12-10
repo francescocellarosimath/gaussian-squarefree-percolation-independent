@@ -4,7 +4,6 @@
 import hashlib
 import json
 from pathlib import Path
-import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,12 +41,12 @@ def main():
     for entry in entries:
         require(digest(ROOT / entry["file"]) == entry["original_sha256"], entry["file"])
 
-    original = AXLE / "GaussianSquarefree_Polished.zip"
-    require(digest(original) == summary["original_archive_sha256"], "original source archive")
-    with zipfile.ZipFile(original) as archive:
-        for name in ("lean-toolchain", "lakefile.toml", "lake-manifest.json"):
-            require((ROOT / name).read_bytes() == archive.read("GaussianSquarefree_Polished/" + name),
-                    "pinned build configuration " + name)
+    configuration = read_json(AXLE / "source_configuration.json")
+    require(set(configuration["files"]) ==
+            {"lean-toolchain", "lakefile.toml", "lake-manifest.json"},
+            "pinned build file set")
+    for name, expected in configuration["files"].items():
+        require(digest(ROOT / name) == expected, "pinned build configuration " + name)
 
     for name, key in (("candidate.lean", "candidate_sha256"),
                       ("statement.lean", "statement_sha256"),
